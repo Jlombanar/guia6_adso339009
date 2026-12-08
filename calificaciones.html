@@ -1128,13 +1128,18 @@ async function publicar() {
     aviso('<b>¡Notas publicadas!</b><br>Tus aprendices las verán con el enlace de siempre en 1 o 2 minutos (si no, que recarguen la página).');
   } catch (e) {
     const st = e && e.status;
+    let msg = '';
+    try { if (e && e.json) msg = (await e.json()).message || ''; } catch (_) {}
+    const det = st ? `<br><small>Respuesta de GitHub: ${st}${msg ? ' · ' + String(msg).replace(/</g, '&lt;') : ''}</small>` : '';
     if (st === 401 || st === 403 || st === 404) {
       try { localStorage.removeItem(KEY_TOKEN); } catch (_) {}
-      aviso('<b>GitHub no aceptó el permiso.</b><br>Revisa que el token sea de este repositorio, tenga "Contents: Read and write" y no esté vencido. Pulsa «Publicar» para pegarlo de nuevo.', 'err');
+      const causa = st === 401 ? 'El token está mal copiado, fue borrado o ya venció.'
+        : 'El token no tiene permiso para escribir en este repositorio: debe incluir el repositorio ' + repoGitHub().repo + ' y "Contents: Read and write".';
+      aviso('<b>GitHub no aceptó el permiso.</b><br>' + causa + ' Pulsa «Publicar» para pegarlo de nuevo.' + det, 'err');
     } else if (st === 409 || st === 422) {
       aviso('<b>Alguien publicó al mismo tiempo.</b> Recarga la página y vuelve a publicar.', 'err');
     } else {
-      aviso('<b>No se pudo publicar.</b><br>Revisa tu conexión a internet e inténtalo de nuevo.', 'err');
+      aviso('<b>No se pudo publicar.</b><br>Revisa tu conexión a internet e inténtalo de nuevo.' + det, 'err');
     }
   } finally { publicando = false; }
 }
