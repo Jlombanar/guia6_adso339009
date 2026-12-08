@@ -359,16 +359,16 @@ th.act-h.tecnica { box-shadow: inset 0 -3px 0 var(--sena); }
       <div class="area-leg"><span><i class="tipo-dot tecnica"></i>Técnica</span><span><i class="tipo-dot transversal"></i>Transversal</span></div>
     </div>
     <div class="loader-card">
-      <div class="lc-title">Notas Guía 7 en adelante</div>
+      <div class="lc-title">Actualizar notas</div>
       <label class="btn-load" title="Archivo de calificaciones descargado de Zajuna (.xlsx, .xls, .ods o .csv)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
-        Subir notas guías nuevas
+        Subir reporte de Zajuna
         <input type="file" id="fileGuia6" accept=".xlsx,.xls,.ods,.csv">
       </label>
-      <div class="datos-info" id="extraInfo">Aún no hay notas de guías nuevas (7 en adelante).</div>
-      <button class="btn-rest" id="btnDescargar" hidden>⬇ Descargar HTML con guías nuevas</button>
-      <button class="btn-rest" id="btnQuitar" hidden>Quitar notas guías nuevas</button>
-      <div class="hint">Las guías 1 a 6 ya están incluidas. Aquí puedes sumar la Guía 7 en adelante desde el reporte de calificaciones de Zajuna.</div>
+      <div class="datos-info" id="extraInfo">Aún no has subido reportes en este navegador.</div>
+      <button class="btn-rest" id="btnDescargar" hidden>⬇ Descargar HTML actualizado</button>
+      <button class="btn-rest" id="btnQuitar" hidden>Deshacer lo subido aquí</button>
+      <div class="hint">Descarga el reporte de calificaciones de Zajuna y súbelo aquí: se actualizan las notas de cualquier guía, también las de guías anteriores que alguien entregó tarde. Nunca se borra una nota.</div>
     </div>
     <div class="theme-toggle">
       <button id="btnDark" class="on">☾ Dark</button>
@@ -500,11 +500,11 @@ th.act-h.tecnica { box-shadow: inset 0 -3px 0 var(--sena); }
 </div>
 <div class="toast" id="toast"></div>
 
-<!-- Notas de guías adicionales (Guía 6). Se llena al usar "Descargar HTML con guías nuevas". -->
+<!-- Notas incluidas en el archivo: guías nuevas y notas actualizadas de guías anteriores. Se llena con "Descargar HTML actualizado". -->
 <script id="datos-extra" type="application/json">{"guias": {"7": {"nombre": "Codificación del Software", "actividades": [{"g": 7, "c": "220501096", "ev": "AA1-EV01", "nombre": "Informe técnico de plan de trabajo para construcción de software", "corto": "Informe Técnico Plan"}, {"g": 7, "c": "220501096", "ev": "AA1-EV02", "nombre": "Definir estándares de codificación, de acuerdo con la plataforma de desarrollo elegida", "corto": "Definir Estándares Cod"}, {"g": 7, "c": "220501096", "ev": "AA1-EV03", "nombre": "Identifica herramientas de versionamiento", "corto": "Identifica Herramienta"}, {"g": 7, "c": "220501096", "ev": "AA1-EV04", "nombre": "Instalación y configuración de herramienta de versionamiento (local/web)", "corto": "Instalación Configurac"}, {"g": 7, "c": "220501096", "ev": "AA1-EV05", "nombre": "Herramientas de versionamiento (GIT) instalada y configurada", "corto": "Herramientas Versionam"}], "aprendices": [{"nombre": "CHRISTIAN ANDRES ACEVEDO OJEDA", "notas": ["A", "A", "A", "A", "-"]}, {"nombre": "EHINNER JESUS AGUIRRE PRADA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "HECTOR ANDREY ALPALA ALPALA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "LOIGGY ALEJANDRO BARRERA QUINTERO", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "DARIO MATIAS BAZAN BIGERO", "notas": ["A", "A", "A", "A", "A"]}, {"nombre": "JUAN SEBASTIAN BECERRA PINEDA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "MABEL BUITRAGO LANDINEZ", "notas": ["A", "A", "A", "A", "-"]}, {"nombre": "JOSE JOHANNE CARDONA GOMEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "MAYCOL STEVEN CORZO CARDONA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JONH CESAR CUEVAS MUÑOZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JOSE DANIEL DIAZ ARISTIZABAL", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "CAROL DAYANA DIAZ GONZALEZ", "notas": ["A", "A", "A", "A", "A"]}, {"nombre": "YESSIKA LICETH DUQUE GIL", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "LUCIANA ANDREA GALEANO BELTRAN", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JAVIER ALONSO GRANDA OSORIO", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "FABIAN ANDRES HERNANDEZ GARZON", "notas": ["A", "A", "A", "A", "-"]}, {"nombre": "NICOLAS HERRERA TRIANA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "FAILER MIGUEL LAMBRAÑO CHADID", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "YESSIKA PAOLA LOPEZ BLANDON", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JULIANA LOPEZ SALAMANCA", "notas": ["A", "A", "-", "-", "-"]}, {"nombre": "JENNY LILIANA MARTINEZ GONZALEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "LUIS EDUARDO MENDEZ BENITEZ", "notas": ["A", "A", "A", "-", "-"]}, {"nombre": "JOSE ADAN MORALES DUQUE", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "KEVIN SANTIAGO MORALES ENRIQUEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JUAN SEBASTIAN OBANDO BEDOYA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "BRYAN JESUS PABON COBA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "SEBASTIAN PALACIOS PORTILLA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "KEINER ALEXANDER PAUTT VASQUEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "CRISTIAN FELIPE RAMIREZ CORREA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "BRAIAN RESTREPO TORRES", "notas": ["A", "A", "A", "A", "A"]}, {"nombre": "OMAR JULIAN RODRIGUEZ GONZALEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "LAURA ISABEL ROJAS BUSTAMANTE", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "SAMUEL ORALIS ROMERO SIERRA", "notas": ["A", "A", "D", "-", "-"]}, {"nombre": "SEBASTIAN RONDON MONROY", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "ESTEBAN DAVID SALINAS GARCIA", "notas": ["A", "A", "A", "A", "A"]}, {"nombre": "SANTIAGO SANCHEZ GUTIERREZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "PEDRO JOSE SEPULVEDA ESTUPIÑAN", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "GERALDINE TAPIAS URQUIJO", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "ANDRES GONZALO TOLEDO MARTINEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "KELLY JOANNA VALENCIA MARIN", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "FREDDY ESTEBAN VALENCIA NARVAEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "MARCOS VASQUEZ GALEANO", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JESSICA XIMENA VILLANUEVA RAMOS", "notas": ["-", "-", "-", "-", "-"]}], "fecha": "2026-12-08T00:00:00.000Z", "archivo": "notas virtual.ods"}}}</script>
 
 <script>
-/* Copia del HTML original (sirve para descargar el archivo con las guías nuevas incluidas) */
+/* Copia del HTML original (sirve para descargar el archivo con las notas actualizadas incluidas) */
 const SRC_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
 /* ================= DATOS ================= */
@@ -601,23 +601,39 @@ const normNombre = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀
   .toUpperCase().replace(/[^A-ZÑ ]/g, ' ').replace(/\s+/g, ' ').trim();
 const tokKey = s => normNombre(s).split(' ').sort().join(' ');
 
+const vacio = () => ({ guias:{}, ajustes:{} });
+function normExtra(d) {
+  d = d && typeof d === 'object' ? d : {};
+  return { guias: d.guias && typeof d.guias === 'object' ? d.guias : {}, ajustes: d.ajustes && typeof d.ajustes === 'object' ? d.ajustes : {}, fecha: d.fecha };
+}
+function extraDelArchivo() {
+  try { return normExtra(JSON.parse(document.getElementById('datos-extra').textContent)); } catch (_) { return vacio(); }
+}
+function extraDelNavegador() {
+  try { const s = localStorage.getItem(KEY_EXTRA); return s ? normExtra(JSON.parse(s)) : null; } catch (_) { return null; }
+}
+/* Junta las notas incluidas en el archivo con las subidas en este navegador; gana la más reciente */
 function cargarExtra() {
-  let d = null;
-  try { const s = localStorage.getItem(KEY_EXTRA); if (s) d = JSON.parse(s); } catch (_) {}
-  let f = null;
-  try { f = JSON.parse(document.getElementById('datos-extra').textContent); } catch (_) {}
-  if (f && f.guias && Object.keys(f.guias).length) {   // las guías incluidas en el archivo tienen prioridad
-    d = d && d.guias ? d : { guias:{} };
-    Object.keys(f.guias).forEach(id => { d.guias[id] = f.guias[id]; });
+  const f = extraDelArchivo(), d = extraDelNavegador();
+  if (!d) return f;
+  const res = normExtra(JSON.parse(JSON.stringify(f)));
+  Object.entries(d.guias).forEach(([id, g]) => {
+    const actual = res.guias[id];
+    if (!actual || String(g.fecha || '') >= String(actual.fecha || '')) res.guias[id] = g;
+  });
+  if (String(d.fecha || '') >= String(f.fecha || '')) {
+    Object.entries(d.ajustes).forEach(([k, m]) => { res.ajustes[k] = { ...(res.ajustes[k] || {}), ...m }; });
+    res.fecha = d.fecha;
   }
-  return d && d.guias && typeof d.guias === 'object' ? d : { guias:{} };
+  return res;
 }
 let EXTRA = cargarExtra();
 function guardarExtra() {
   try { localStorage.setItem(KEY_EXTRA, JSON.stringify(EXTRA)); return true; } catch (_) { return false; }
 }
+const claveAct = (g, c, ev) => g + '|' + c + '|' + ev;
 
-/* Reconstruye GUIAS, COMPETENCIAS, ACTIVIDADES y estudiantes = base + guías extra */
+/* Reconstruye GUIAS, COMPETENCIAS, ACTIVIDADES y estudiantes = base + notas actualizadas + guías nuevas */
 function construirDatos() {
   GUIAS.length = 0; BASE.guias.forEach(g => GUIAS.push({ ...g }));
   COMPETENCIAS.length = 0; BASE.comps.forEach(c => COMPETENCIAS.push({ ...c }));
@@ -627,6 +643,18 @@ function construirDatos() {
   const porNombre = new Map(), porTok = new Map();
   const indexar = e => { porNombre.set(normNombre(e.nombre), e); porTok.set(tokKey(e.nombre), e); };
   estudiantes.forEach(indexar);
+  const buscar = n => porNombre.get(normNombre(n)) || porTok.get(tokKey(n));
+
+  // Notas actualizadas de las guías que ya venían en el tablero (1 a 6)
+  Object.entries(EXTRA.ajustes).forEach(([k, notas]) => {
+    const i = ACTIVIDADES.findIndex(a => claveAct(a.g, a.c, a.ev) === k);
+    if (i < 0) return;
+    Object.entries(notas).forEach(([nombre, nota]) => {
+      let e = buscar(nombre);
+      if (!e) { e = { nombre, notas: Array(BASE.acts.length).fill('-') }; estudiantes.push(e); indexar(e); }
+      e.notas[i] = nota;
+    });
+  });
 
   Object.keys(EXTRA.guias).map(Number).filter(id => !BASE_IDS.includes(id)).sort((a, b) => a - b).forEach(id => {
     const gx = EXTRA.guias[id];
@@ -640,8 +668,8 @@ function construirDatos() {
       else if (!c.guias.includes(String(id))) c.guias += ' y ' + id;
     });
     (gx.aprendices || []).forEach(ap => {
-      let e = porNombre.get(normNombre(ap.nombre)) || porTok.get(tokKey(ap.nombre));
-      if (!e) { // aprendiz que no estaba en la lista de las guías 1 a 5
+      let e = buscar(ap.nombre);
+      if (!e) { // aprendiz que no estaba en la lista anterior
         e = { nombre: normNombre(ap.nombre), notas: Array(inicio).fill('-') };
         estudiantes.push(e); indexar(e);
       }
@@ -929,73 +957,113 @@ function cortoDe(nombre) {
   return w.slice(0, 3).map(x => x[0].toUpperCase() + x.slice(1).toLowerCase()).join(' ').slice(0, 22);
 }
 
-/* Lee la hoja de Zajuna y devuelve solo las guías nuevas (6 en adelante) */
-function parsearFilas(rows) {
+/* Lee el reporte de calificaciones de Zajuna: columnas de evidencias (de cualquier guía) y aprendices */
+function leerReporte(rows) {
   const RX = /GA(\d+)-(\d+)-(AA\d+-EV\d+)/i;
   const hi = rows.findIndex(r => r && r.some(c => RX.test(String(c))));
-  if (hi < 0) throw new Error('No encontré columnas de evidencias (GA6-código-AA#-EV#). Verifica que sea el reporte de calificaciones de Zajuna.');
+  if (hi < 0) throw new Error('No encontré columnas de evidencias (GA#-código-AA#-EV#). Verifica que sea el reporte de calificaciones de Zajuna.');
   const head = rows[hi].map(c => String(c == null ? '' : c));
   const low = head.map(h => h.toLowerCase());
   let cNom = low.findIndex(h => h.startsWith('nombre') && !h.includes('usuario'));
   const cApe = low.findIndex(h => h.startsWith('apellido'));
   if (cNom < 0) cNom = 0;
-
-  const guias = {}, vistos = new Set(), soloBase = new Set();
+  const cols = [], vistos = new Set();
   head.forEach((h, i) => {
     const m = h.match(RX); if (!m) return;
-    const g = +m[1];
-    if (BASE_IDS.includes(g)) { soloBase.add(g); return; }   // guías 1-6: se ignoran
-    const a = { g, c: m[2], ev: m[3].toUpperCase() };
-    const k = g + '|' + a.c + '|' + a.ev; if (vistos.has(k)) return; vistos.add(k);
+    const a = { g: +m[1], c: m[2], ev: m[3].toUpperCase(), i };
+    const k = claveAct(a.g, a.c, a.ev); if (vistos.has(k)) return; vistos.add(k);
     a.nombre = h.replace(/^[^:]*:/, '').split(/\.?\s*GA\d+-/i)[0].trim().replace(/\.$/, '') || a.ev;
     a.corto = cortoDe(a.nombre);
-    (guias[g] = guias[g] || { cols: [], actividades: [] });
-    guias[g].actividades.push(a); guias[g].cols.push(i);
+    cols.push(a);
   });
-  if (!Object.keys(guias).length) {
-    throw new Error(soloBase.size
-      ? 'El archivo solo trae evidencias de las guías ' + [...soloBase].sort().join(', ') + ', que ya están en el tablero. No encontré columnas de la Guía 7 en adelante (GA7-…).'
-      : 'No encontré evidencias de la Guía 7 en adelante en el archivo.');
+  const alumnos = [];
+  for (let r = hi + 1; r < rows.length; r++) {
+    const row = rows[r]; if (!row) continue;
+    const nombre = `${row[cNom] || ''} ${cApe >= 0 ? (row[cApe] || '') : ''}`.replace(/\s+/g, ' ').trim();
+    if (!nombre || /promedio|total/i.test(nombre)) continue;
+    alumnos.push({ nombre, fila: row });
   }
-  const res = {};
-  Object.entries(guias).forEach(([g, d]) => {
-    const orden = d.actividades.map((_, j) => j).sort((x, y) => {
-      const A = d.actividades[x], B = d.actividades[y];
+  return { cols, alumnos };
+}
+
+/* Foto de las notas visibles, para contar cuántas cambiaron */
+function fotoNotas() {
+  const m = new Map();
+  estudiantes.forEach(e => ACTIVIDADES.forEach((a, i) => m.set(normNombre(e.nombre) + '|' + claveAct(a.g, a.c, a.ev), e.notas[i] || '-')));
+  return m;
+}
+
+/* Suma el reporte a lo que ya hay: solo cambia las notas que trae el archivo, nunca borra */
+function fusionarReporte(rep, archivo) {
+  const ahora = new Date().toISOString();
+  let sinCasar = 0;
+  const tocadas = new Set();
+  rep.cols.forEach(col => {
+    const k = claveAct(col.g, col.c, col.ev);
+    if (BASE_IDS.includes(col.g)) {
+      if (!BASE.acts.some(a => claveAct(a.g, a.c, a.ev) === k)) { sinCasar++; return; }
+      const aj = EXTRA.ajustes[k] = EXTRA.ajustes[k] || {};
+      rep.alumnos.forEach(al => { const n = normNota(al.fila[col.i]); if (n !== '-') aj[normNombre(al.nombre)] = n; });
+      return;
+    }
+    const gx = EXTRA.guias[col.g] = EXTRA.guias[col.g] || { nombre: GUIA_INFO[col.g] || ('Guía ' + col.g), actividades: [], aprendices: [] };
+    gx.aprendices = gx.aprendices || [];
+    let j = gx.actividades.findIndex(a => a.c === col.c && a.ev === col.ev);
+    if (j < 0) {
+      gx.actividades.push({ g: col.g, c: col.c, ev: col.ev, nombre: col.nombre, corto: col.corto });
+      gx.aprendices.forEach(ap => ap.notas.push('-'));
+      j = gx.actividades.length - 1;
+    }
+    rep.alumnos.forEach(al => {
+      let ap = gx.aprendices.find(x => normNombre(x.nombre) === normNombre(al.nombre)) || gx.aprendices.find(x => tokKey(x.nombre) === tokKey(al.nombre));
+      if (!ap) { ap = { nombre: al.nombre, notas: Array(gx.actividades.length).fill('-') }; gx.aprendices.push(ap); }
+      while (ap.notas.length < gx.actividades.length) ap.notas.push('-');
+      const n = normNota(al.fila[col.i]);
+      if (n !== '-') ap.notas[j] = n;
+    });
+    gx.fecha = ahora; gx.archivo = archivo; tocadas.add(col.g);
+  });
+  tocadas.forEach(id => { // ordenar las evidencias de la guía nueva
+    const gx = EXTRA.guias[id];
+    const orden = gx.actividades.map((_, j) => j).sort((x, y) => {
+      const A = gx.actividades[x], B = gx.actividades[y];
       return A.c.localeCompare(B.c) || A.ev.localeCompare(B.ev, 'es', { numeric: true });
     });
-    const acts = orden.map(j => d.actividades[j]), cols = orden.map(j => d.cols[j]);
-    const aprendices = [];
-    for (let r = hi + 1; r < rows.length; r++) {
-      const row = rows[r]; if (!row) continue;
-      const nombre = `${row[cNom] || ''} ${cApe >= 0 ? (row[cApe] || '') : ''}`.replace(/\s+/g, ' ').trim();
-      if (!nombre || /promedio|total/i.test(nombre)) continue;
-      aprendices.push({ nombre, notas: cols.map(i => normNota(row[i])) });
-    }
-    res[g] = { nombre: GUIA_INFO[g] || ('Guía ' + g), actividades: acts, aprendices, fecha: new Date().toISOString() };
+    gx.actividades = orden.map(j => gx.actividades[j]);
+    gx.aprendices.forEach(ap => { ap.notas = orden.map(j => ap.notas[j] || '-'); });
   });
-  return res;
+  EXTRA.fecha = ahora; EXTRA.archivo = archivo;
+  return sinCasar;
 }
 
 async function subirNotas(file) {
   if (typeof XLSX === 'undefined') { aviso('No se pudo cargar el lector de Excel. Revisa tu conexión a internet e inténtalo de nuevo.', 'err'); return; }
   try {
     const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-    let res = null, error = null;
+    let rep = null, error = null;
     for (const hoja of wb.SheetNames) {
       const rows = XLSX.utils.sheet_to_json(wb.Sheets[hoja], { header: 1, defval: '', raw: false });
-      try { res = parsearFilas(rows); break; } catch (e) { error = e; }
+      try { rep = leerReporte(rows); if (rep.cols.length) break; } catch (e) { error = e; }
     }
-    if (!res) throw error || new Error('El archivo está vacío.');
-    const ids = Object.keys(res);
-    const yaHabia = ids.filter(id => EXTRA.guias[id]);
-    if (yaHabia.length && !confirm(`Ya hay notas de la Guía ${yaHabia.join(', ')}. ¿Reemplazarlas con las de este archivo?\n\nLas guías 1 a 6 no se modifican.`)) return;
-    ids.forEach(id => { res[id].archivo = file.name; EXTRA.guias[id] = res[id]; });
+    if (!rep || !rep.cols.length) throw error || new Error('El archivo está vacío.');
+    const antes = fotoNotas();
+    const sinCasar = fusionarReporte(rep, file.name);
     const ok = guardarExtra();
     aplicar();
-    const g = res[ids[0]];
-    const conNotas = g.aprendices.filter(a => a.notas.some(n => n !== '-')).length;
-    aviso(`<b>Guía ${ids.join(', ')} cargada.</b> ${g.actividades.length} evidencias · ${conNotas} aprendices con notas.<br>Las guías 1 a 6 se conservaron.` +
-      (ok ? '' : '<br><b>Ojo:</b> el navegador no permitió guardar; usa "Descargar HTML con guías nuevas" para no perderla.'));
+    const despues = fotoNotas();
+    const porGuia = {};
+    let total = 0;
+    despues.forEach((n, k) => {
+      if (n === '-' || antes.get(k) === n) return;
+      total++; const g = k.split('|')[1]; porGuia[g] = (porGuia[g] || 0) + 1;
+    });
+    const guiasArchivo = [...new Set(rep.cols.map(c => c.g))].sort((a, b) => a - b);
+    const detalle = Object.keys(porGuia).sort((a, b) => a - b).map(g => `Guía ${g}: ${porGuia[g]}`).join(' · ');
+    aviso((total
+        ? `<b>Se actualizaron ${total} nota${total === 1 ? '' : 's'}.</b><br>${detalle}`
+        : `<b>Todo estaba al día.</b><br>El archivo (guía${guiasArchivo.length > 1 ? 's' : ''} ${guiasArchivo.join(', ')}) no trae notas nuevas.`) +
+      (sinCasar ? `<br>${sinCasar} evidencia${sinCasar === 1 ? '' : 's'} del archivo no está${sinCasar === 1 ? '' : 'n'} en el tablero y no se tuvo en cuenta.` : '') +
+      (ok ? '' : '<br><b>Ojo:</b> el navegador no permitió guardar; usa "Descargar HTML actualizado" para no perder los cambios.'));
   } catch (e) {
     aviso('<b>No se pudo leer el archivo.</b><br>' + e.message, 'err');
   }
@@ -1009,21 +1077,18 @@ function descargarHTML() {
   link.href = URL.createObjectURL(blob); link.download = 'index.html';
   document.body.appendChild(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(link.href), 2000);
-  aviso('Se descargó <b>index.html</b> con las guías nuevas incluidas. Reemplaza tu archivo con este para que las notas queden fijas.');
+  aviso('Se descargó <b>index.html</b> con las notas actualizadas. Reemplaza tu archivo con este para que las notas queden fijas.');
 }
 
 function actualizarPanel() {
   const extras = GUIAS.filter(g => g.extra);
   const info = document.getElementById('extraInfo');
-  if (extras.length) {
-    info.innerHTML = extras.map(g => {
-      const gx = EXTRA.guias[g.id];
-      const f = gx.fecha ? new Date(gx.fecha).toLocaleDateString('es-CO') : '';
-      return `<b>Guía ${g.id}</b>: ${gx.actividades.length} evidencias` + (gx.archivo ? `<br>${gx.archivo}` : '') + (f ? ` · ${f}` : '');
-    }).join('<br>');
-  } else info.textContent = 'Aún no hay notas de guías nuevas (7 en adelante).';
-  document.getElementById('btnDescargar').hidden = !extras.length;
-  document.getElementById('btnQuitar').hidden = !extras.length;
+  const local = extraDelNavegador();
+  const fechas = [EXTRA.fecha, ...extras.map(g => EXTRA.guias[g.id].fecha)].filter(Boolean).sort();
+  const ultima = fechas.length ? new Date(fechas[fechas.length - 1]).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  info.innerHTML = `<b>${rangoGuias()}</b>` + (ultima ? `<br>Última actualización: ${ultima}` : '') + (EXTRA.archivo ? `<br>${EXTRA.archivo}` : '');
+  document.getElementById('btnDescargar').hidden = !local;
+  document.getElementById('btnQuitar').hidden = !local;
   const r = rangoGuias();
   document.querySelectorAll('.rg').forEach(el => el.textContent = r);
   document.title = 'Seguimiento ADSO — ' + r;
@@ -1057,10 +1122,10 @@ document.getElementById('fileGuia6').onchange = ev => {
 };
 document.getElementById('btnDescargar').onclick = descargarHTML;
 document.getElementById('btnQuitar').onclick = () => {
-  if (!confirm('¿Quitar las notas de las guías nuevas? Las guías 1 a 6 no se tocan.')) return;
-  Object.keys(EXTRA.guias).forEach(id => { if (!BASE_IDS.includes(+id)) delete EXTRA.guias[id]; });
-  guardarExtra(); aplicar();
-  aviso('Se quitaron las notas de las guías nuevas.');
+  if (!confirm('¿Deshacer los reportes subidos en este navegador? Vuelven las notas que trae la página.')) return;
+  try { localStorage.removeItem(KEY_EXTRA); } catch (_) {}
+  EXTRA = cargarExtra(); aplicar();
+  aviso('Se deshicieron los reportes subidos en este navegador.');
 };
 
 
