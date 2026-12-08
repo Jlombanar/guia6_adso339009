@@ -244,7 +244,7 @@ tbody tr:last-child td { border-bottom:none; }
 .datos-info b { color:var(--text); word-break:break-word; }
 .btn-rest { background:none; border:1px solid var(--border); color:var(--dim); border-radius:9px; padding:7px; font:600 .74rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; }
 .btn-rest:hover { color:var(--text); border-color:var(--dim); }
-.btn-rest[hidden] { display:none; }
+.btn-rest[hidden], .loader-card[hidden] { display:none; }
 .loader-card .hint { font-size:.68rem; color:var(--dimmer); line-height:1.4; }
 .sidebar .theme-toggle { margin-top:0; }
 .toast { position:fixed; right:22px; bottom:22px; z-index:80; max-width:420px; padding:14px 18px; border-radius:14px; font-size:.85rem; line-height:1.5;
@@ -358,17 +358,19 @@ th.act-h.tecnica { box-shadow: inset 0 -3px 0 var(--sena); }
       </div>
       <div class="area-leg"><span><i class="tipo-dot tecnica"></i>Técnica</span><span><i class="tipo-dot transversal"></i>Transversal</span></div>
     </div>
-    <div class="loader-card">
-      <div class="lc-title">Actualizar notas</div>
+    <div class="loader-card" id="panelDocente" hidden>
+      <div class="lc-title">Actualizar notas (docente)</div>
       <label class="btn-load" title="Archivo de calificaciones descargado de Zajuna (.xlsx, .xls, .ods o .csv)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
         Subir reporte de Zajuna
         <input type="file" id="fileGuia6" accept=".xlsx,.xls,.ods,.csv">
       </label>
       <div class="datos-info" id="extraInfo">Aún no has subido reportes en este navegador.</div>
-      <button class="btn-rest" id="btnDescargar" hidden>⬇ Descargar para publicar</button>
+      <button class="btn-rest" id="btnPublicar">⇪ Publicar para los aprendices</button>
+      <button class="btn-rest" id="btnToken">Cambiar permiso de GitHub</button>
+      <button class="btn-rest" id="btnDescargar" hidden>⬇ Descargar copia</button>
       <button class="btn-rest" id="btnQuitar" hidden>Deshacer lo subido aquí</button>
-      <div class="hint">Descarga el reporte de calificaciones de Zajuna y súbelo aquí: se actualizan las notas de cualquier guía, también las de guías anteriores que alguien entregó tarde. Nunca se borra una nota. Lo que subes se ve solo en este navegador: para que tus aprendices lo vean, pulsa «Descargar para publicar» y sube ese archivo a GitHub.</div>
+      <div class="hint">Sube el reporte de calificaciones de Zajuna: se actualizan las notas de cualquier guía, también entregas tardías, y nunca se borra una nota. Con el permiso de GitHub configurado, las notas se publican solas y tus aprendices las ven con el enlace de siempre en 1 o 2 minutos.</div>
     </div>
     <div class="theme-toggle">
       <button id="btnDark" class="on">☾ Dark</button>
@@ -612,21 +614,25 @@ function extraDelArchivo() {
 function extraDelNavegador() {
   try { const s = localStorage.getItem(KEY_EXTRA); return s ? normExtra(JSON.parse(s)) : null; } catch (_) { return null; }
 }
-/* Junta las notas incluidas en el archivo con las subidas en este navegador; gana la más reciente */
-function cargarExtra() {
-  const f = extraDelArchivo(), d = extraDelNavegador();
-  if (!d) return f;
-  const res = normExtra(JSON.parse(JSON.stringify(f)));
-  Object.entries(d.guias).forEach(([id, g]) => {
+/* Junta dos juegos de notas; en lo que se repite gana el más reciente */
+function combinar(a, b) {
+  const res = normExtra(JSON.parse(JSON.stringify(a)));
+  if (!b) return res;
+  const bNueva = String(b.fecha || '') >= String(res.fecha || '');
+  Object.entries(b.guias).forEach(([id, g]) => {
     const actual = res.guias[id];
     if (!actual || String(g.fecha || '') >= String(actual.fecha || '')) res.guias[id] = g;
   });
-  if (String(d.fecha || '') >= String(f.fecha || '')) {
-    Object.entries(d.ajustes).forEach(([k, m]) => { res.ajustes[k] = { ...(res.ajustes[k] || {}), ...m }; });
-    res.fecha = d.fecha;
-  }
+  Object.entries(b.ajustes).forEach(([k, m]) => {
+    const cur = res.ajustes[k] || {};
+    res.ajustes[k] = bNueva ? { ...cur, ...m } : { ...m, ...cur };
+  });
+  if (bNueva && b.fecha) { res.fecha = b.fecha; res.archivo = b.archivo || res.archivo; }
   return res;
 }
+/* Notas publicadas en el repositorio (assets/data/notas-publicadas.json); se leen al abrir la página */
+let REMOTO = null;
+const cargarExtra = () => combinar(combinar(extraDelArchivo(), REMOTO), extraDelNavegador());
 let EXTRA = cargarExtra();
 function guardarExtra() {
   try { localStorage.setItem(KEY_EXTRA, JSON.stringify(EXTRA)); return true; } catch (_) { return false; }
@@ -1062,12 +1068,14 @@ async function subirNotas(file) {
     aviso((total
         ? `<b>Se actualizaron ${total} nota${total === 1 ? '' : 's'}.</b><br>${detalle}`
         : `<b>Todo estaba al día.</b><br>El archivo (guía${guiasArchivo.length > 1 ? 's' : ''} ${guiasArchivo.join(', ')}) no trae notas nuevas.`) +
-      '<br>Para que tus aprendices lo vean, pulsa <b>«Descargar para publicar»</b> y súbelo a GitHub.' +
       (sinCasar ? `<br>${sinCasar} evidencia${sinCasar === 1 ? '' : 's'} del archivo no está${sinCasar === 1 ? '' : 'n'} en el tablero y no se tuvo en cuenta.` : '') +
-      (ok ? '' : '<br><b>Ojo:</b> el navegador no permitió guardar; usa "Descargar para publicar" para no perder los cambios.'));
+      (ok ? '' : '<br><b>Ojo:</b> el navegador no permitió guardar los cambios.'));
   } catch (e) {
     aviso('<b>No se pudo leer el archivo.</b><br>' + e.message, 'err');
+    return;
   }
+  if (leerToken()) setTimeout(() => publicar(), 2500);
+  else setTimeout(() => aviso('Notas actualizadas en este navegador. Para que tus aprendices las vean, pulsa <b>«Publicar para los aprendices»</b>.'), 4000);
 }
 
 function descargarHTML() {
@@ -1075,10 +1083,68 @@ function descargarHTML() {
   const html = SRC_HTML.replace(/(<script id="datos-extra" type="application\/json">)[\s\S]*?(<\/script>)/, (_, a, b) => a + json + b);
   const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob); link.download = 'calificaciones.html';
+  link.href = URL.createObjectURL(blob); link.download = 'calificaciones-respaldo.html';
   document.body.appendChild(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(link.href), 2000);
-  aviso('Se descargó <b>calificaciones.html</b> con las notas actualizadas.<br>Para que tus aprendices las vean, súbelo a GitHub en la raíz del repositorio (<b>Add file › Upload files</b>) y confirma con <b>Commit changes</b>. Reemplaza al que ya está.');
+  aviso('Se descargó una copia de respaldo con las notas actualizadas.');
+}
+
+/* ================= PUBLICAR EN EL REPOSITORIO (GitHub) ================= */
+const RUTA_NOTAS = 'assets/data/notas-publicadas.json';
+const KEY_TOKEN = 'adso-gh-token';
+function repoGitHub() {
+  const h = location.hostname, seg = location.pathname.split('/').filter(Boolean);
+  if (h.endsWith('.github.io') && seg.length) return { owner: h.split('.')[0], repo: seg[0] };
+  return { owner: 'Jlombanar', repo: 'guia6_adso339009' };
+}
+function leerToken() { try { return localStorage.getItem(KEY_TOKEN) || ''; } catch (_) { return ''; } }
+function pedirToken() {
+  const t = prompt('Pega el permiso (token) de GitHub para publicar las notas.\n\nSe crea en GitHub › Settings › Developer settings › Personal access tokens › Fine-grained tokens, solo para este repositorio, con permiso "Contents: Read and write".\n\nSe guarda solo en este navegador.');
+  if (!t || !t.trim()) return '';
+  try { localStorage.setItem(KEY_TOKEN, t.trim()); } catch (_) {}
+  return t.trim();
+}
+const aBase64 = txt => { const b = new TextEncoder().encode(txt); let s = ''; b.forEach(x => s += String.fromCharCode(x)); return btoa(s); };
+let publicando = false;
+async function publicar() {
+  if (publicando) return;
+  const token = leerToken() || pedirToken();
+  if (!token) return;
+  publicando = true;
+  const { owner, repo } = repoGitHub();
+  const url = `https://api.github.com/repos/${owner}/${repo}/contents/${RUTA_NOTAS}`;
+  const cab = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
+  try {
+    aviso('Publicando las notas en GitHub…');
+    const datos = combinar(REMOTO || vacio(), EXTRA);
+    let sha;
+    const r1 = await fetch(url + '?ref=main', { headers: cab, cache: 'no-store' });
+    if (r1.ok) sha = (await r1.json()).sha;
+    else if (r1.status !== 404) throw r1;
+    const r2 = await fetch(url, { method: 'PUT', headers: { ...cab, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: 'Actualizar notas publicadas (' + new Date().toLocaleString('es-CO') + ')', content: aBase64(JSON.stringify(datos)), sha, branch: 'main' }) });
+    if (!r2.ok) throw r2;
+    REMOTO = datos;
+    aviso('<b>¡Notas publicadas!</b><br>Tus aprendices las verán con el enlace de siempre en 1 o 2 minutos (si no, que recarguen la página).');
+  } catch (e) {
+    const st = e && e.status;
+    if (st === 401 || st === 403 || st === 404) {
+      try { localStorage.removeItem(KEY_TOKEN); } catch (_) {}
+      aviso('<b>GitHub no aceptó el permiso.</b><br>Revisa que el token sea de este repositorio, tenga "Contents: Read and write" y no esté vencido. Pulsa «Publicar» para pegarlo de nuevo.', 'err');
+    } else if (st === 409 || st === 422) {
+      aviso('<b>Alguien publicó al mismo tiempo.</b> Recarga la página y vuelve a publicar.', 'err');
+    } else {
+      aviso('<b>No se pudo publicar.</b><br>Revisa tu conexión a internet e inténtalo de nuevo.', 'err');
+    }
+  } finally { publicando = false; }
+}
+async function cargarPublicadas() {
+  try {
+    const r = await fetch(RUTA_NOTAS + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    REMOTO = normExtra(await r.json());
+    EXTRA = cargarExtra(); aplicar();
+  } catch (_) { /* sin conexión o abierto como archivo local: se usan las notas del archivo */ }
 }
 
 function actualizarPanel() {
@@ -1088,6 +1154,9 @@ function actualizarPanel() {
   const fechas = [EXTRA.fecha, ...extras.map(g => EXTRA.guias[g.id].fecha)].filter(Boolean).sort();
   const ultima = fechas.length ? new Date(fechas[fechas.length - 1]).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' }) : '';
   info.innerHTML = `<b>${rangoGuias()}</b>` + (ultima ? `<br>Última actualización: ${ultima}` : '') + (EXTRA.archivo ? `<br>${EXTRA.archivo}` : '');
+  const corte = document.querySelector('.topbar .corte');
+  if (corte && ultima) corte.textContent = 'Actualizado ' + ultima + ' · Ficha 3389009';
+  document.getElementById('btnToken').hidden = !leerToken();
   document.getElementById('btnDescargar').hidden = !local;
   document.getElementById('btnQuitar').hidden = !local;
   const r = rangoGuias();
@@ -1122,6 +1191,10 @@ document.getElementById('fileGuia6').onchange = ev => {
   if (f) subirNotas(f);
 };
 document.getElementById('btnDescargar').onclick = descargarHTML;
+document.getElementById('btnPublicar').onclick = () => publicar();
+document.getElementById('btnToken').onclick = () => { try { localStorage.removeItem(KEY_TOKEN); } catch (_) {} if (pedirToken()) aviso('Permiso de GitHub guardado.'); actualizarPanel(); };
+// El panel para subir notas solo se muestra al docente: enlace con ?docente o permiso ya guardado
+if (/[?&#]docente\b/i.test(location.search + location.hash) || leerToken()) document.getElementById('panelDocente').hidden = false;
 document.getElementById('btnQuitar').onclick = () => {
   if (!confirm('¿Deshacer los reportes subidos en este navegador? Vuelven las notas que trae la página.')) return;
   try { localStorage.removeItem(KEY_EXTRA); } catch (_) {}
@@ -1138,6 +1211,7 @@ document.querySelectorAll('#areaToggle button').forEach(b => b.onclick = () => {
   renderTodo();
 });
 renderTodo();
+cargarPublicadas();
 </script>
 </body>
 </html>
