@@ -1116,6 +1116,24 @@
         font-weight: 500;
       }
 
+      .tools-section {
+        margin-top: 18px;
+      }
+
+      .tool-link {
+        grid-template-columns: 31px minmax(0, 1fr);
+      }
+
+      .tool-link .guide-index {
+        background: #39a900;
+        color: #082d39;
+        font-size: 13px;
+      }
+
+      .tool-link:hover {
+        background: #144652;
+      }
+
       .guide-state {
         color: #9fe5b0;
         font-size: 9px;

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguimiento ADSO — Guías 1 a 7</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root, :root[data-theme="dark"] {
+  --bg: #0b1020;
+  --bg-2: #0f1529;
+  --card: #141b31;
+  --card-2: #182039;
+  --border: rgba(148,163,209,0.14);
+  --text: #e8ecf8;
+  --dim: #9aa4c2;
+  --dimmer: #6b7594;
+  --accent: #8b5cf6;
+  --accent-2: #6366f1;
+  --green: #34d399;
+  --green-bg: rgba(52,211,153,0.13);
+  --amber: #fbbf24;
+  --amber-bg: rgba(251,191,36,0.13);
+  --red: #f87171;
+  --red-bg: rgba(248,113,113,0.13);
+  --blue: #818cf8;
+  --empty-bg: rgba(148,163,209,0.08);
+  --sena: #39a900;
+  --track: rgba(148,163,209,0.15);
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+:root[data-theme="light"] {
+  --bg: #f3f5fb;
+  --bg-2: #ffffff;
+  --card: #ffffff;
+  --card-2: #f7f8fc;
+  --border: #e3e7f2;
+  --text: #141a2e;
+  --dim: #5b6480;
+  --dimmer: #8b93ab;
+  --accent: #7c3aed;
+  --accent-2: #4f46e5;
+  --green: #059669;
+  --green-bg: #d1fae5;
+  --amber: #b45309;
+  --amber-bg: #fef3c7;
+  --red: #dc2626;
+  --red-bg: #fee2e2;
+  --blue: #4f46e5;
+  --empty-bg: #eef1f7;
+  --track: #e6e9f2;
+  --shadow: 0 6px 20px rgba(20,26,46,0.06);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Plus Jakarta Sans', sans-serif; background:var(--bg); color:var(--text); transition:background .25s, color .25s; }
+.mono { font-family:'JetBrains Mono', monospace; }
+
+/* TOPBAR */
+.topbar {
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:10px 22px;
+  background:linear-gradient(90deg, #0f3d1a, #14213d 60%);
+  color:#fff; font-size:.85rem;
+}
+:root[data-theme="light"] .topbar { background:linear-gradient(90deg, #2d8400, #39a900 60%, #4f46e5); }
+.sena-tag { background:var(--sena); color:#fff; font-weight:800; padding:4px 10px; border-radius:6px; font-size:.75rem; letter-spacing:.5px; }
+.topbar .info { font-weight:600; opacity:.95; }
+.topbar .dot { opacity:.5; }
+.topbar .volver { margin-left:auto; color:#fff; text-decoration:none; font-weight:700; font-size:.78rem; padding:5px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.25); }
+.topbar .volver:hover { background:rgba(255,255,255,.12); }
+.topbar .corte { display:flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); font-size:.78rem; font-weight:600; }
+.topbar .corte::before { content:''; width:7px; height:7px; border-radius:50%; background:#4ade80; box-shadow:0 0 8px #4ade80; }
+
+/* LAYOUT */
+.layout { display:grid; grid-template-columns:250px 1fr; min-height:calc(100vh - 44px); }
+.sidebar {
+  background:var(--bg-2); border-right:1px solid var(--border);
+  padding:22px 16px; display:flex; flex-direction:column; gap:22px;
+  position:sticky; top:44px; height:calc(100vh - 44px);
+}
+.brand { display:flex; gap:12px; align-items:center; padding:0 6px 20px; border-bottom:1px solid var(--border); }
+.brand-icon { width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); display:grid; place-items:center; color:#fff; flex-shrink:0; }
+.brand-title { font-weight:800; font-size:1.05rem; }
+.brand-title span { color:var(--accent); }
+.brand-sub { font-size:.66rem; color:var(--dim); letter-spacing:.8px; text-transform:uppercase; margin-top:2px; font-weight:600; }
+.nav { display:flex; flex-direction:column; gap:6px; }
+.nav button {
+  display:flex; align-items:center; gap:12px; width:100%;
+  padding:12px 14px; border-radius:12px; border:1px solid transparent;
+  background:none; color:var(--dim); font:600 .9rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; text-align:left;
+  transition:all .2s;
+}
+.nav button:hover { background:var(--card); color:var(--text); }
+.nav button.active { background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; box-shadow:0 8px 20px rgba(139,92,246,.35); }
+.nav .count { margin-left:auto; font-size:.72rem; padding:2px 8px; border-radius:999px; background:var(--card-2); color:var(--dim); }
+.nav button.active .count { background:rgba(255,255,255,.22); color:#fff; }
+.theme-toggle { margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:14px; background:var(--card); border:1px solid var(--border); }
+.theme-toggle button { padding:9px; border-radius:10px; border:none; background:none; color:var(--dim); font:600 .82rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; }
+.theme-toggle button.on { background:var(--bg); color:var(--text); box-shadow:var(--shadow); }
+
+.main { padding:28px 32px 40px; min-width:0; }
+.view { display:none; animation:fade .3s ease; }
+.view.active { display:block; }
+@keyframes fade { from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+
+.card { background:var(--card); border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow); }
+
+/* HERO */
+.hero { display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center; padding:32px 36px; margin-bottom:22px; background:radial-gradient(circle at 0% 0%, rgba(139,92,246,.14), transparent 50%), var(--card); }
+.rings { display:flex; gap:22px; }
+.ring { position:relative; width:118px; height:118px; }
+.ring svg { transform:rotate(-90deg); }
+.ring .lbl { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.ring .lbl b { font-size:1.55rem; font-weight:800; }
+.ring .lbl small { font-size:.62rem; color:var(--dim); letter-spacing:1px; font-weight:700; text-transform:uppercase; margin-top:2px; }
+.pill-tag { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(139,92,246,.12); border:1px solid rgba(139,92,246,.35); color:var(--accent); font-size:.72rem; font-weight:700; letter-spacing:.8px; text-transform:uppercase; }
+.hero h1 { font-size:1.85rem; font-weight:800; margin:12px 0 10px; line-height:1.15; letter-spacing:-.5px; }
+.hero p { color:var(--dim); line-height:1.6; font-size:.92rem; max-width:620px; }
+.hero p b { color:var(--text); }
+
+/* KPIs */
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:34px; }
+.kpi { padding:20px; }
+.kpi-icon { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; margin-bottom:14px; }
+.kpi-lbl { font-size:.7rem; letter-spacing:1px; text-transform:uppercase; color:var(--dim); font-weight:700; }
+.kpi-val { font-size:1.9rem; font-weight:800; margin:6px 0 4px; }
+.kpi-sub { font-size:.8rem; color:var(--dim); line-height:1.4; }
+.kpi-sub b { color:var(--text); }
+
+/* SECTION HEAD */
+.sec-head { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.sec-head h2 { font-size:1.3rem; font-weight:800; letter-spacing:-.3px; }
+.sec-head svg { color:var(--accent); }
+.sec-desc { color:var(--dim); font-size:.85rem; margin-bottom:16px; }
+.filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+.filters button { padding:7px 16px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--dim); font:600 .82rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; transition:all .2s; }
+.filters button:hover { color:var(--text); }
+.filters button.active { background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; border-color:transparent; }
+
+/* COMPARE CARDS */
+.comp-list { display:flex; flex-direction:column; gap:14px; }
+.comp { padding:18px 20px; }
+.comp-top { display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+.code { font-family:'JetBrains Mono',monospace; font-size:.72rem; padding:4px 9px; border-radius:7px; background:rgba(99,102,241,.14); color:var(--blue); border:1px solid rgba(99,102,241,.3); font-weight:700; }
+.comp-title { font-weight:700; font-size:1rem; }
+.guide-chip { margin-left:auto; font-size:.72rem; padding:4px 10px; border-radius:8px; background:var(--card-2); color:var(--dim); border:1px solid var(--border); font-weight:600; }
+.comp-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.metric { background:var(--card-2); border:1px solid var(--border); border-radius:14px; padding:13px 15px; }
+.metric-top { display:flex; justify-content:space-between; align-items:center; font-size:.82rem; font-weight:600; margin-bottom:9px; }
+.metric-top .pct { font-family:'JetBrains Mono',monospace; font-weight:700; }
+.bar { height:7px; border-radius:99px; background:var(--track); overflow:hidden; }
+.bar > i { display:block; height:100%; border-radius:99px; transition:width .8s cubic-bezier(.2,.8,.2,1); }
+.metric-bot { display:flex; justify-content:space-between; margin-top:9px; font-size:.75rem; color:var(--dim); }
+.link-btn { background:none; border:none; color:var(--dim); font:600 .75rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; }
+.link-btn:hover { color:var(--accent); }
+.act-rows { margin-top:14px; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; }
+.act-row { background:var(--card-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:.78rem; }
+.act-row .t { display:flex; justify-content:space-between; gap:8px; margin-bottom:7px; }
+.act-row .t span:first-child { color:var(--dim); }
+.act-row .t b { font-family:'JetBrains Mono',monospace; }
+
+/* TABLE */
+.table-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
+.search { position:relative; }
+.search input { width:260px; padding:10px 14px 10px 38px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text); font:500 .88rem 'Plus Jakarta Sans',sans-serif; outline:none; }
+.search input:focus { border-color:var(--accent); }
+.search svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--dim); }
+.table-wrap { overflow-x:auto; border-radius:20px; }
+table { width:100%; border-collapse:collapse; font-size:.86rem; }
+thead th { text-align:left; font-size:.7rem; letter-spacing:1px; text-transform:uppercase; color:var(--dim); padding:14px 14px; font-weight:700; border-bottom:1px solid var(--border); white-space:nowrap; }
+tbody td { padding:11px 14px; border-bottom:1px solid var(--border); white-space:nowrap; }
+tbody tr:last-child td { border-bottom:none; }
+#tablaAprendices tbody tr { cursor:pointer; transition:background .15s; }
+#tablaAprendices tbody tr:hover { background:var(--card-2); }
+.who { display:flex; align-items:center; gap:12px; font-weight:700; }
+.avatar { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:.72rem; font-weight:800; color:#fff; background:linear-gradient(135deg, var(--accent), var(--accent-2)); flex-shrink:0; }
+.pct-cell { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.82rem; }
+.mini { display:flex; gap:4px; }
+.mini i { width:22px; height:6px; border-radius:3px; background:var(--track); position:relative; overflow:hidden; }
+.mini i::after { content:''; position:absolute; inset:0; width:var(--w); background:var(--c); }
+.status { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; font-size:.75rem; font-weight:700; }
+.st-ok { background:var(--green-bg); color:var(--green); }
+.st-good { background:rgba(99,102,241,.14); color:var(--blue); }
+.st-prog { background:var(--amber-bg); color:var(--amber); }
+.st-bad { background:var(--red-bg); color:var(--red); }
+.st-ok::before,.st-good::before,.st-prog::before,.st-bad::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+
+/* MATRIZ */
+.matrix th, .matrix td { text-align:center; padding:8px 7px; font-size:.75rem; }
+.matrix td:first-child, .matrix thead tr:first-child th:first-child { text-align:left; position:sticky; left:0; background:var(--card); z-index:2; min-width:210px; }
+.matrix thead tr:first-child th:first-child { color:var(--dim); text-transform:uppercase; letter-spacing:1px; }
+.matrix thead tr:first-child th { color:#fff; font-size:.72rem; letter-spacing:.3px; text-transform:none; }
+.matrix .act-h { font-size:.62rem; letter-spacing:0; text-transform:none; white-space:normal; min-width:62px; line-height:1.25; color:var(--dim); }
+.g1h{background:#2d7d00 !important} .g2h{background:#1a5c00 !important} .g3h{background:#0f6e6e !important} .g4h{background:#7a3d00 !important} .g5h{background:#5b2a86 !important}
+.badge { font-style:normal; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:7px; font-weight:800; font-size:.72rem; }
+.b-A { background:var(--green-bg); color:var(--green); }
+.b-D { background:var(--amber-bg); color:var(--amber); }
+.b-E { background:var(--empty-bg); color:var(--dimmer); }
+.legend { display:flex; gap:16px; flex-wrap:wrap; font-size:.8rem; color:var(--dim); margin-bottom:14px; }
+.legend span { display:flex; align-items:center; gap:6px; }
+
+/* MODAL */
+.modal-bg { position:fixed; inset:0; background:rgba(5,8,18,.65); backdrop-filter:blur(4px); z-index:50; display:none; align-items:flex-start; justify-content:center; padding:40px 16px; overflow-y:auto; }
+.modal-bg.open { display:flex; }
+.modal { width:100%; max-width:900px; padding:26px 28px; animation:fade .25s ease; }
+.modal-head { display:flex; gap:16px; align-items:center; margin-bottom:20px; }
+.modal-head .avatar { width:52px; height:52px; font-size:1rem; }
+.modal-head h3 { font-size:1.25rem; font-weight:800; }
+.modal-head p { color:var(--dim); font-size:.84rem; margin-top:3px; }
+.close { margin-left:auto; width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--card-2); color:var(--text); cursor:pointer; font-size:1.1rem; flex-shrink:0; }
+.modal-kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px; }
+.modal-kpis div { background:var(--card-2); border:1px solid var(--border); border-radius:14px; padding:12px 14px; }
+.modal-kpis small { font-size:.68rem; color:var(--dim); letter-spacing:.8px; text-transform:uppercase; font-weight:700; }
+.modal-kpis b { display:block; font-size:1.4rem; font-weight:800; margin-top:3px; }
+.guide-block { border:1px solid var(--border); border-radius:14px; margin-bottom:10px; overflow:hidden; }
+.guide-block summary { list-style:none; cursor:pointer; padding:13px 16px; display:flex; align-items:center; gap:12px; background:var(--card-2); font-weight:700; font-size:.9rem; }
+.guide-block summary::-webkit-details-marker { display:none; }
+.guide-block summary .bar { flex:1; max-width:220px; margin-left:auto; }
+.guide-block summary .pct-cell { width:46px; text-align:right; }
+.gdot { width:10px; height:10px; border-radius:3px; flex-shrink:0; }
+.act-list { padding:6px 16px 12px; }
+.act-item { display:flex; align-items:center; gap:12px; padding:8px 0; border-bottom:1px dashed var(--border); font-size:.82rem; }
+.act-item:last-child { border-bottom:none; }
+.act-item .code { font-size:.65rem; padding:3px 7px; flex-shrink:0; }
+.act-item .nm { color:var(--dim); flex:1; line-height:1.35; }
+
+.footer { margin-top:34px; padding-top:18px; border-top:1px solid var(--border); font-size:.78rem; color:var(--dimmer); line-height:1.6; }
+.footer b { color:var(--dim); }
+
+.empty { padding:30px; text-align:center; color:var(--dim); }
+
+/* CARGA GUÍA 6 */
+.sidebar { overflow-y:auto; }
+.loader-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; margin-top:auto; }
+.loader-card .lc-title { font-size:.7rem; letter-spacing:1px; text-transform:uppercase; color:var(--dim); font-weight:700; }
+.btn-load { display:flex; align-items:center; justify-content:center; gap:8px; padding:11px 12px; border-radius:11px; cursor:pointer;
+  background:linear-gradient(135deg, #ec4899, var(--accent)); color:#fff; font:700 .85rem 'Plus Jakarta Sans',sans-serif; border:none; box-shadow:0 6px 16px rgba(236,72,153,.3); }
+.btn-load:hover { filter:brightness(1.08); }
+.btn-load input { display:none; }
+.datos-info { font-size:.74rem; color:var(--dim); line-height:1.45; }
+.datos-info b { color:var(--text); word-break:break-word; }
+.btn-rest { background:none; border:1px solid var(--border); color:var(--dim); border-radius:9px; padding:7px; font:600 .74rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; }
+.btn-rest:hover { color:var(--text); border-color:var(--dim); }
+.btn-rest[hidden] { display:none; }
+.loader-card .hint { font-size:.68rem; color:var(--dimmer); line-height:1.4; }
+.sidebar .theme-toggle { margin-top:0; }
+.toast { position:fixed; right:22px; bottom:22px; z-index:80; max-width:420px; padding:14px 18px; border-radius:14px; font-size:.85rem; line-height:1.5;
+  background:var(--card); color:var(--text); border:1px solid var(--border); box-shadow:var(--shadow); opacity:0; transform:translateY(12px); pointer-events:none; transition:all .3s; }
+.toast.show { opacity:1; transform:none; pointer-events:auto; }
+.toast.ok { border-left:4px solid var(--green); } .toast.err { border-left:4px solid var(--red); }
+@media (max-width: 860px) { .loader-card { width:100%; margin-top:0; } .toast { left:16px; right:16px; max-width:none; } }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) { .kpis { grid-template-columns:repeat(2,1fr); } }
+@media (max-width: 860px) {
+  .layout { grid-template-columns:1fr; }
+  .sidebar { position:static; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center; padding:12px 16px; gap:12px; border-right:none; border-bottom:1px solid var(--border); }
+  .brand { border:none; padding:0; }
+  .nav { flex-direction:row; flex-wrap:wrap; width:100%; }
+  .nav button { width:auto; padding:9px 12px; font-size:.82rem; }
+  .theme-toggle { margin:0; width:100%; }
+  .main { padding:20px 16px 32px; }
+  .hero { grid-template-columns:1fr; padding:24px 20px; gap:22px; }
+  .rings { justify-content:center; }
+  .hero h1 { font-size:1.45rem; }
+  .comp-grid { grid-template-columns:1fr; }
+  .search input { width:100%; }
+  .search { width:100%; }
+  .modal { padding:20px 16px; }
+  .modal-kpis { grid-template-columns:1fr; }
+  .topbar .corte { margin-left:0; }
+}
+@media (max-width: 520px) { .kpis { grid-template-columns:1fr; } .ring { width:100px; height:100px; } .ring svg { width:100px; height:100px; } }
+
+.g6h{background:#9d1a5e !important}
+.area-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:9px; }
+.area-card .lc-title { font-size:.7rem; letter-spacing:1px; text-transform:uppercase; color:var(--dim); font-weight:700; }
+.area-toggle { display:grid; grid-template-columns:1fr; gap:4px; padding:4px; border-radius:12px; background:var(--bg); }
+.area-toggle button { padding:8px 10px; border-radius:9px; border:none; background:none; color:var(--dim); font:600 .82rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; text-align:left; }
+.area-toggle button.on { background:var(--card-2); color:var(--text); box-shadow:var(--shadow); }
+.area-toggle button[data-a="tecnica"].on { color:var(--sena); }
+.area-toggle button[data-a="transversal"].on { color:#0ea5e9; }
+.area-leg { display:flex; gap:12px; font-size:.7rem; color:var(--dim); }
+.area-leg span { display:flex; align-items:center; gap:5px; }
+.tipo-dot { display:inline-block; width:9px; height:9px; border-radius:50%; flex:none; }
+.tipo-dot.tecnica { background:var(--sena); }
+.tipo-dot.transversal { background:#0ea5e9; }
+.act-item .tipo-dot { margin-right:2px; }
+.tipo-chip { font-size:.66rem; font-weight:700; padding:3px 9px; border-radius:999px; letter-spacing:.4px; text-transform:uppercase; }
+.tipo-chip.tecnica { background:rgba(57,169,0,.15); color:var(--sena); }
+.tipo-chip.transversal { background:rgba(14,165,233,.15); color:#0ea5e9; }
+th.act-h.transversal { box-shadow: inset 0 -3px 0 #0ea5e9; }
+th.act-h.tecnica { box-shadow: inset 0 -3px 0 var(--sena); }
+
+.metric.clic { cursor:pointer; transition:transform .15s, border-color .15s, box-shadow .15s; }
+.metric.clic:hover, .metric.clic:focus-visible { border-color:var(--accent); transform:translateY(-2px); box-shadow:var(--shadow); outline:none; }
+.metric .ver { font-style:normal; color:var(--accent); font-weight:700; margin-left:8px; opacity:0; transition:opacity .15s; }
+.metric.clic:hover .ver, .metric.clic:focus-visible .ver { opacity:1; }
+.lp-h { font-size:.9rem; font-weight:800; margin:18px 0 8px; }
+.lp-h.ok { color:var(--green); } .lp-h.pend { color:var(--amber); }
+.lp-note { font-size:.75rem; color:var(--dim); margin:-2px 0 10px; display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.lp-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:8px; }
+.lp-row { background:var(--card-2); border:1px solid var(--border); border-radius:12px; padding:9px 11px; cursor:pointer; }
+.lp-row:hover { border-color:var(--accent); }
+.lp-top { display:flex; align-items:center; gap:9px; }
+.lp-top .avatar { width:30px; height:30px; font-size:.7rem; flex:none; }
+.lp-nom { flex:1; font-size:.84rem; font-weight:600; }
+.faltan { display:flex; flex-wrap:wrap; gap:4px; margin-top:7px; }
+.ftag { display:inline-flex; align-items:center; gap:4px; font:600 .66rem 'JetBrains Mono',monospace; color:var(--dim); background:var(--bg); border-radius:7px; padding:2px 6px 2px 2px; }
+.ftag .badge { transform:scale(.8); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="sena-tag">SENA</span>
+  <span class="info">Tecnología en Análisis y Desarrollo de Software</span>
+  <span class="dot">•</span>
+  <span class="info">ADSO · Zajuna</span>
+  <a class="volver" href="explorar.html">← Volver a las guías</a>
+  <span class="corte">Corte 8 dic 2026 · Ficha 3389009</span>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">Seguimiento <span>ADSO</span></div>
+        <div class="brand-sub rg">Guías 1 a 5</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="active" data-view="resumen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Resumen General</button>
+      <button data-view="competencias">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+        Competencias <span class="count" id="cntComp">0</span></button>
+      <button data-view="aprendices">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Aprendices Activos <span class="count" id="cntApr">0</span></button>
+      <button data-view="matriz">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+        Matriz de Notas <span class="count" id="cntAct">0</span></button>
+    </nav>
+    <div class="area-card">
+      <div class="lc-title">Área de formación</div>
+      <div class="area-toggle" id="areaToggle">
+        <button data-a="todas" class="on">Todas</button>
+        <button data-a="tecnica">Técnicas</button>
+        <button data-a="transversal">Transversales</button>
+      </div>
+      <div class="area-leg"><span><i class="tipo-dot tecnica"></i>Técnica</span><span><i class="tipo-dot transversal"></i>Transversal</span></div>
+    </div>
+    <div class="loader-card">
+      <div class="lc-title">Notas Guía 7 en adelante</div>
+      <label class="btn-load" title="Archivo de calificaciones descargado de Zajuna (.xlsx, .xls, .ods o .csv)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+        Subir notas guías nuevas
+        <input type="file" id="fileGuia6" accept=".xlsx,.xls,.ods,.csv">
+      </label>
+      <div class="datos-info" id="extraInfo">Aún no hay notas de guías nuevas (7 en adelante).</div>
+      <button class="btn-rest" id="btnDescargar" hidden>⬇ Descargar HTML con guías nuevas</button>
+      <button class="btn-rest" id="btnQuitar" hidden>Quitar notas guías nuevas</button>
+      <div class="hint">Las guías 1 a 6 ya están incluidas. Aquí puedes sumar la Guía 7 en adelante desde el reporte de calificaciones de Zajuna.</div>
+    </div>
+    <div class="theme-toggle">
+      <button id="btnDark" class="on">☾ Dark</button>
+      <button id="btnLight">☀ Light</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ============ RESUMEN ============ -->
+    <section class="view active" id="view-resumen">
+      <div class="card hero">
+        <div class="rings">
+          <div class="ring" id="ringA"></div>
+          <div class="ring" id="ringE"></div>
+        </div>
+        <div>
+          <span class="pill-tag">✦ <span class="area-txt">Técnicas y transversales</span> · <span class="rg">Guías 1 a 5</span></span>
+          <h1>Estado de Avance de las <span class="rg">Guías 1 a 5</span></h1>
+          <p>Reúne las evidencias calificadas en <b>LMS Zajuna</b> para las <b class="rg">Guías 1 a 6</b>, de las competencias <b>técnicas</b> y <b>transversales</b>. Usa el selector <b>Área de formación</b> para verlas juntas o por separado. Selecciona una guía para ver el detalle por actividad, o un aprendiz para consultar su expediente individual.</p>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="card kpi">
+          <div class="kpi-icon" style="background:var(--green-bg);color:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div>
+          <div class="kpi-lbl">Evidencias aprobadas</div>
+          <div class="kpi-val" style="color:var(--green)" id="kA">0%</div>
+          <div class="kpi-sub" id="kAsub"></div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-icon" style="background:var(--amber-bg);color:var(--amber)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div class="kpi-lbl">En desarrollo (D)</div>
+          <div class="kpi-val" style="color:var(--amber)" id="kD">0</div>
+          <div class="kpi-sub">evidencias por <b>corregir</b> y reenviar</div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-icon" style="background:rgba(99,102,241,.14);color:var(--blue)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></div>
+          <div class="kpi-lbl">Aprendices al 100%</div>
+          <div class="kpi-val" id="kFull">0</div>
+          <div class="kpi-sub" id="kFullSub"></div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-icon" style="background:var(--red-bg);color:var(--red)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg></div>
+          <div class="kpi-lbl">Mayor atraso</div>
+          <div class="kpi-val" style="color:var(--red)" id="kLow">0%</div>
+          <div class="kpi-sub" id="kLowSub"></div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg>
+        <h2>Comparativa por Guía</h2>
+      </div>
+      <p class="sec-desc">Porcentaje de evidencias aprobadas y entregadas sobre el total esperado de cada guía.</p>
+      <div class="filters" id="filtroGuias"></div>
+      <div class="comp-list" id="compGuias"></div>
+    </section>
+
+    <!-- ============ COMPETENCIAS ============ -->
+    <section class="view" id="view-competencias">
+      <div class="sec-head">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+        <h2>Competencias</h2>
+      </div>
+      <p class="sec-desc">Avance por competencia (técnica o transversal), sumando todas las guías en las que se evalúa.</p>
+      <div class="filters" id="filtroComp"></div>
+      <div class="comp-list" id="compList"></div>
+    </section>
+
+    <!-- ============ APRENDICES ============ -->
+    <section class="view" id="view-aprendices">
+      <div class="table-head">
+        <div>
+          <div class="sec-head">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+            <h2>Aprendices Activos (<span id="nApr">0</span>)</h2>
+          </div>
+          <p class="sec-desc" style="margin:0">Haz clic en cualquier fila para abrir el expediente individual con todas sus guías.</p>
+        </div>
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="buscador" placeholder="Buscar aprendiz...">
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table id="tablaAprendices">
+          <thead><tr><th>#</th><th>Aprendiz</th><th class="rg">Guías 1 a 5</th><th>Aprobado</th><th>Entregado</th><th>D</th><th>Estado</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ MATRIZ ============ -->
+    <section class="view" id="view-matriz">
+      <div class="table-head">
+        <div>
+          <div class="sec-head">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+            <h2>Matriz de Notas</h2>
+          </div>
+          <p class="sec-desc" style="margin:0">Todas las evidencias de las <span class="rg">Guías 1 a 5</span> por aprendiz.</p>
+        </div>
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="buscadorMatriz" placeholder="Buscar aprendiz...">
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="badge b-A">A</i> Aprobado</span>
+        <span><i class="badge b-D">D</i> En desarrollo</span>
+        <span><i class="badge b-E">—</i> Sin entregar</span>
+      </div>
+      <div class="card table-wrap">
+        <table class="matrix" id="tablaMatriz"><thead></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <div class="footer">
+      <b>Fuente:</b> Calificador LMS Zajuna · Corte 8 dic 2026.<br>
+      Cubre las evidencias de las <span class="rg">Guías 1 a 5</span> (competencias <span id="footComps"></span>). Solo se listan aprendices con al menos una evidencia calificada.
+    </div>
+  </main>
+</div>
+
+<!-- MODAL EXPEDIENTE -->
+<div class="modal-bg" id="modalBg">
+  <div class="card modal" id="modal"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- Notas de guías adicionales (Guía 6). Se llena al usar "Descargar HTML con guías nuevas". -->
+<script id="datos-extra" type="application/json">{"guias": {"7": {"nombre": "Codificación del Software", "actividades": [{"g": 7, "c": "220501096", "ev": "AA1-EV01", "nombre": "Informe técnico de plan de trabajo para construcción de software", "corto": "Informe Técnico Plan"}, {"g": 7, "c": "220501096", "ev": "AA1-EV02", "nombre": "Definir estándares de codificación, de acuerdo con la plataforma de desarrollo elegida", "corto": "Definir Estándares Cod"}, {"g": 7, "c": "220501096", "ev": "AA1-EV03", "nombre": "Identifica herramientas de versionamiento", "corto": "Identifica Herramienta"}, {"g": 7, "c": "220501096", "ev": "AA1-EV04", "nombre": "Instalación y configuración de herramienta de versionamiento (local/web)", "corto": "Instalación Configurac"}, {"g": 7, "c": "220501096", "ev": "AA1-EV05", "nombre": "Herramientas de versionamiento (GIT) instalada y configurada", "corto": "Herramientas Versionam"}], "aprendices": [{"nombre": "CHRISTIAN ANDRES ACEVEDO OJEDA", "notas": ["A", "A", "A", "A", "-"]}, {"nombre": "EHINNER JESUS AGUIRRE PRADA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "HECTOR ANDREY ALPALA ALPALA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "LOIGGY ALEJANDRO BARRERA QUINTERO", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "DARIO MATIAS BAZAN BIGERO", "notas": ["A", "A", "A", "A", "A"]}, {"nombre": "JUAN SEBASTIAN BECERRA PINEDA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "MABEL BUITRAGO LANDINEZ", "notas": ["A", "A", "A", "A", "-"]}, {"nombre": "JOSE JOHANNE CARDONA GOMEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "MAYCOL STEVEN CORZO CARDONA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JONH CESAR CUEVAS MUÑOZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JOSE DANIEL DIAZ ARISTIZABAL", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "CAROL DAYANA DIAZ GONZALEZ", "notas": ["A", "A", "A", "A", "A"]}, {"nombre": "YESSIKA LICETH DUQUE GIL", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "LUCIANA ANDREA GALEANO BELTRAN", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JAVIER ALONSO GRANDA OSORIO", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "FABIAN ANDRES HERNANDEZ GARZON", "notas": ["A", "A", "A", "A", "-"]}, {"nombre": "NICOLAS HERRERA TRIANA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "FAILER MIGUEL LAMBRAÑO CHADID", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "YESSIKA PAOLA LOPEZ BLANDON", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JULIANA LOPEZ SALAMANCA", "notas": ["A", "A", "-", "-", "-"]}, {"nombre": "JENNY LILIANA MARTINEZ GONZALEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "LUIS EDUARDO MENDEZ BENITEZ", "notas": ["A", "A", "A", "-", "-"]}, {"nombre": "JOSE ADAN MORALES DUQUE", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "KEVIN SANTIAGO MORALES ENRIQUEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JUAN SEBASTIAN OBANDO BEDOYA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "BRYAN JESUS PABON COBA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "SEBASTIAN PALACIOS PORTILLA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "KEINER ALEXANDER PAUTT VASQUEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "CRISTIAN FELIPE RAMIREZ CORREA", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "BRAIAN RESTREPO TORRES", "notas": ["A", "A", "A", "A", "A"]}, {"nombre": "OMAR JULIAN RODRIGUEZ GONZALEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "LAURA ISABEL ROJAS BUSTAMANTE", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "SAMUEL ORALIS ROMERO SIERRA", "notas": ["A", "A", "D", "-", "-"]}, {"nombre": "SEBASTIAN RONDON MONROY", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "ESTEBAN DAVID SALINAS GARCIA", "notas": ["A", "A", "A", "A", "A"]}, {"nombre": "SANTIAGO SANCHEZ GUTIERREZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "PEDRO JOSE SEPULVEDA ESTUPIÑAN", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "GERALDINE TAPIAS URQUIJO", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "ANDRES GONZALO TOLEDO MARTINEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "KELLY JOANNA VALENCIA MARIN", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "FREDDY ESTEBAN VALENCIA NARVAEZ", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "MARCOS VASQUEZ GALEANO", "notas": ["-", "-", "-", "-", "-"]}, {"nombre": "JESSICA XIMENA VILLANUEVA RAMOS", "notas": ["-", "-", "-", "-", "-"]}], "fecha": "2026-12-08T00:00:00.000Z", "archivo": "notas virtual.ods"}}}</script>
+
+<script>
+/* Copia del HTML original (sirve para descargar el archivo con las guías nuevas incluidas) */
+const SRC_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+/* ================= DATOS ================= */
+const GUIAS = [
+  { id:1, nombre:"Requisitos de Software", color:"#22c55e" },
+  { id:2, nombre:"Evaluación de Requisitos", color:"#14b8a6" },
+  { id:3, nombre:"Lógica y Programación", color:"#38bdf8" },
+  { id:4, nombre:"Diseño y Arquitectura de Software", color:"#f59e0b" },
+  { id:5, nombre:"Prototipo e Interfaces de Usuario", color:"#a855f7" },
+  { id:6, nombre:"Bases de Datos y Front-end", color:"#ec4899" }
+];
+const COMPETENCIAS = [
+  { code:"220501092", nombre:"Establecer requisitos de la solución de software", guias:"Guía 1", tipo:"tecnica" },
+  { code:"220501093", nombre:"Evaluar requisitos y desarrollar algoritmos", guias:"Guías 1, 2 y 3", tipo:"tecnica" },
+  { code:"220501094", nombre:"Estructurar propuesta técnica de servicio de TI", guias:"Guía 2", tipo:"tecnica" },
+  { code:"220501095", nombre:"Diseñar la solución de software", guias:"Guías 4 y 5", tipo:"tecnica" },
+  { code:"220501096", nombre:"Desarrollar la solución de software", guias:"Guía 6", tipo:"tecnica" },
+  { code:"220501046", nombre:"Utilizar herramientas informáticas (TIC)", guias:"Guía 1", tipo:"transversal" },
+  { code:"240202501", nombre:"Inglés (MCER)", guias:"Guías 1, 2, 3, 4, 5 y 6", tipo:"transversal" },
+  { code:"240201528", nombre:"Razonamiento cuantitativo (Matemáticas)", guias:"Guía 2", tipo:"transversal" },
+  { code:"220201501", nombre:"Ciencias naturales (Física)", guias:"Guía 3", tipo:"transversal" },
+  { code:"240201524", nombre:"Comunicación", guias:"Guía 4", tipo:"transversal" },
+  { code:"240201064", nombre:"Investigación formativa", guias:"Guía 5", tipo:"transversal" },
+  { code:"230101507", nombre:"Actividad física", guias:"Guía 6", tipo:"transversal" }
+];
+const ACTIVIDADES = [{"g": 1, "c": "220501092", "ev": "AA1-EV01", "corto": "Infografía TGS", "nombre": "Infografía sobre la teoría general de sistemas", "tipo": "tecnica"}, {"g": 1, "c": "220501092", "ev": "AA1-EV02", "corto": "Procesos Org.", "nombre": "Identificación de procesos organizacionales", "tipo": "tecnica"}, {"g": 1, "c": "220501092", "ev": "AA1-EV03", "corto": "Mapa Procesos", "nombre": "Mapa de procesos del software a construir", "tipo": "tecnica"}, {"g": 1, "c": "220501092", "ev": "AA2-EV01", "corto": "Mapa Requisitos", "nombre": "Mapa mental sobre ingeniería de requisitos", "tipo": "tecnica"}, {"g": 1, "c": "220501092", "ev": "AA2-EV02", "corto": "Foro Fuentes", "nombre": "Foro temático - Fuentes de requisitos", "tipo": "tecnica"}, {"g": 1, "c": "220501092", "ev": "AA3-EV01", "corto": "Instrumento", "nombre": "Diseño del instrumento de recolección de información", "tipo": "tecnica"}, {"g": 1, "c": "220501092", "ev": "AA3-EV02", "corto": "Formulación", "nombre": "Formulación del proyecto de software", "tipo": "tecnica"}, {"g": 1, "c": "220501092", "ev": "AA3-EV03", "corto": "Formulario", "nombre": "Formulario de recolección de información", "tipo": "tecnica"}, {"g": 1, "c": "220501092", "ev": "AA4-EV01", "corto": "Req. Funcionales", "nombre": "Especificación de los requerimientos funcionales y no funcionales del software", "tipo": "tecnica"}, {"g": 1, "c": "220501092", "ev": "AA4-EV02", "corto": "Doc. Requisitos", "nombre": "Documento con especificación de requerimientos", "tipo": "tecnica"}, {"g": 1, "c": "220501092", "ev": "AA5-EV01", "corto": "Especif. Func.", "nombre": "Determinación de las especificaciones funcionales del software y metodología a utilizar", "tipo": "tecnica"}, {"g": 1, "c": "220501092", "ev": "AA5-EV02", "corto": "Informe Eval.", "nombre": "Informe de evaluación de los requerimientos", "tipo": "tecnica"}, {"g": 1, "c": "220501093", "ev": "AA1-EV01", "corto": "Taller Metod.", "nombre": "Taller. Metodologías de desarrollo de software", "tipo": "tecnica"}, {"g": 1, "c": "220501093", "ev": "AA1-EV02", "corto": "Infografía", "nombre": "Infografía sobre metodologías de desarrollo de software", "tipo": "tecnica"}, {"g": 1, "c": "220501093", "ev": "AA1-EV03", "corto": "Foro Metod.", "nombre": "Foro - Especificación de la metodología a aplicar", "tipo": "tecnica"}, {"g": 1, "c": "220501093", "ev": "AA1-EV04", "corto": "Doc. Metod.", "nombre": "Documento sobre la metodología para el proyecto de desarrollo de software", "tipo": "tecnica"}, {"g": 1, "c": "220501046", "ev": "AA1-EV01", "corto": "Mapa Mental Software", "nombre": "Mapa mental - Software y servicios de Internet", "tipo": "transversal"}, {"g": 1, "c": "220501046", "ev": "AA2-EV01", "corto": "Taller Utilización Her", "nombre": "Taller. Utilización de las herramientas de ofimática", "tipo": "transversal"}, {"g": 1, "c": "220501046", "ev": "AA3-EV01", "corto": "Informe Pertinencia Ef", "nombre": "Informe. Pertinencia y efectividad de los recursos utilizados según requerimientos", "tipo": "transversal"}, {"g": 1, "c": "220501046", "ev": "AA4-EV01", "corto": "Plan Mejora Productos", "nombre": "Plan de mejora de productos y procesos con la incorporación de TIC", "tipo": "transversal"}, {"g": 1, "c": "240202501", "ev": "AA1-EV01", "corto": "Cuestionario", "nombre": "Cuestionario", "tipo": "transversal"}, {"g": 1, "c": "240202501", "ev": "AA1-EV02", "corto": "Video Presentación", "nombre": "Video presentación", "tipo": "transversal"}, {"g": 1, "c": "240202501", "ev": "AA1-EV03", "corto": "Folleto", "nombre": "Folleto", "tipo": "transversal"}, {"g": 2, "c": "220501093", "ev": "AA1-EV01", "corto": "Foro UML", "nombre": "Foro temático - Lenguaje Unificado de Modelado (UML)", "tipo": "tecnica"}, {"g": 2, "c": "220501093", "ev": "AA1-EV02", "corto": "Diagramas CU", "nombre": "Elaboración de diagramas y plantillas para casos de uso del proyecto", "tipo": "tecnica"}, {"g": 2, "c": "220501093", "ev": "AA1-EV03", "corto": "Hist. Usuario", "nombre": "Elaboración de historias de usuario del proyecto", "tipo": "tecnica"}, {"g": 2, "c": "220501093", "ev": "AA1-EV04", "corto": "Diag. Activ.", "nombre": "Diagramas y documentación de actividades del proyecto", "tipo": "tecnica"}, {"g": 2, "c": "220501093", "ev": "AA2-EV01", "corto": "Mod. Dominio", "nombre": "Elaboración de los diagramas del modelo de dominio del proyecto", "tipo": "tecnica"}, {"g": 2, "c": "220501093", "ev": "AA3-EV01", "corto": "Mapa Concepto", "nombre": "Mapa conceptual sobre validación de documentos", "tipo": "tecnica"}, {"g": 2, "c": "220501093", "ev": "AA3-EV02", "corto": "Inf. Análisis", "nombre": "Elaboración del informe de análisis con listas de chequeo para la validación de artefactos", "tipo": "tecnica"}, {"g": 2, "c": "220501094", "ev": "AA1-EV01", "corto": "Foro Temático Licencia", "nombre": "Foro temático - Licenciamiento de software", "tipo": "tecnica"}, {"g": 2, "c": "220501094", "ev": "AA1-EV02", "corto": "Diseño Fichas Técnicas", "nombre": "Diseño de las fichas técnicas para la recolección de la información", "tipo": "tecnica"}, {"g": 2, "c": "220501094", "ev": "AA1-EV03", "corto": "Especificación Referen", "nombre": "Especificación de los referentes técnicos y estimación de las condiciones económicas", "tipo": "tecnica"}, {"g": 2, "c": "220501094", "ev": "AA2-EV01", "corto": "Ficha Técnica", "nombre": "Ficha técnica", "tipo": "tecnica"}, {"g": 2, "c": "220501094", "ev": "AA3-EV01", "corto": "Diseño Tablas Comparat", "nombre": "Diseño de tablas comparativas sobre presupuestos de hardware y software", "tipo": "tecnica"}, {"g": 2, "c": "220501094", "ev": "AA3-EV02", "corto": "Propuesta Técnica Econ", "nombre": "Propuesta técnica y económica para la implementación del proyecto", "tipo": "tecnica"}, {"g": 2, "c": "220501094", "ev": "AA4-EV01", "corto": "Taller Especificación ", "nombre": "Taller. Especificación del modelo conceptual y propuesta técnica del proyecto de software", "tipo": "tecnica"}, {"g": 2, "c": "220501094", "ev": "AA4-EV02", "corto": "Propuesta Técnica Econ", "nombre": "Propuesta técnica y económica con ajustes", "tipo": "tecnica"}, {"g": 2, "c": "240201528", "ev": "AA1-EV01", "corto": "Cuestionario Procedimi", "nombre": "Cuestionario: procedimientos aritméticos", "tipo": "transversal"}, {"g": 2, "c": "240201528", "ev": "AA2-EV01", "corto": "Informe Planteamiento ", "nombre": "Informe: planteamiento de ecuación", "tipo": "transversal"}, {"g": 2, "c": "240201528", "ev": "AA3-EV01", "corto": "Video Sustentación", "nombre": "Video sustentación", "tipo": "transversal"}, {"g": 2, "c": "240201528", "ev": "AA4-EV01", "corto": "Algoritmo Cálculo Área", "nombre": "Algoritmo para el cálculo de áreas y volúmenes", "tipo": "transversal"}, {"g": 2, "c": "240202501", "ev": "AA1-EV01", "corto": "Cuestionario", "nombre": "Cuestionario", "tipo": "transversal"}, {"g": 2, "c": "240202501", "ev": "AA1-EV02", "corto": "Video Entrevista Virtu", "nombre": "Video entrevista virtual", "tipo": "transversal"}, {"g": 2, "c": "240202501", "ev": "AA1-EV03", "corto": "Crónica", "nombre": "Crónica", "tipo": "transversal"}, {"g": 2, "c": "240202501", "ev": "AA2-EV01", "corto": "Cuestionario", "nombre": "Cuestionario", "tipo": "transversal"}, {"g": 2, "c": "240202501", "ev": "AA2-EV02", "corto": "Presentación", "nombre": "Presentación", "tipo": "transversal"}, {"g": 2, "c": "240202501", "ev": "AA2-EV03", "corto": "Documento Escrito", "nombre": "Documento escrito", "tipo": "transversal"}, {"g": 3, "c": "220501093", "ev": "AA1-EV01", "corto": "Bases Lógica", "nombre": "Bases conceptuales de lógica proposicional", "tipo": "tecnica"}, {"g": 3, "c": "220501093", "ev": "AA1-EV02", "corto": "Taller Algoritmos", "nombre": "Taller de resolución de problemas de algoritmos en pseudocódigo y diagramas de flujo", "tipo": "tecnica"}, {"g": 3, "c": "220501093", "ev": "AA2-EV01", "corto": "Prog. Estructurada", "nombre": "Fundamentos de programación estructurada y estructuras cíclicas", "tipo": "tecnica"}, {"g": 3, "c": "220501093", "ev": "AA2-EV02", "corto": "Foro Estructuras", "nombre": "Foro temático - Estructuras de programación", "tipo": "tecnica"}, {"g": 3, "c": "220501093", "ev": "AA2-EV03", "corto": "Taller Funciones", "nombre": "Taller funciones y procedimientos en la solución de algoritmos", "tipo": "tecnica"}, {"g": 3, "c": "220501093", "ev": "AA3-EV01", "corto": "Bases Almacen.", "nombre": "Bases teóricas de estructuras de almacenamiento en memoria", "tipo": "tecnica"}, {"g": 3, "c": "220501093", "ev": "AA3-EV02", "corto": "Resol. Almacen.", "nombre": "Resolución a problemas algorítmicos aplicando estructuras de almacenamiento", "tipo": "tecnica"}, {"g": 3, "c": "220201501", "ev": "AA1-EV01", "corto": "Cuestionario", "nombre": "Cuestionario", "tipo": "transversal"}, {"g": 3, "c": "220201501", "ev": "AA2-EV01", "corto": "Video Expositivo Exper", "nombre": "Video expositivo sobre experimento de aplicación", "tipo": "transversal"}, {"g": 3, "c": "220201501", "ev": "AA3-EV01", "corto": "Informe Laboratorio", "nombre": "Informe de laboratorio", "tipo": "transversal"}, {"g": 3, "c": "220201501", "ev": "AA4-EV01", "corto": "Video Expositivo Exper", "nombre": "Video expositivo sobre experimento de aplicación", "tipo": "transversal"}, {"g": 3, "c": "220201501", "ev": "AA4-EV02", "corto": "Bitácora Procesos Desa", "nombre": "Bitácora de procesos desarrollados en la competencia", "tipo": "transversal"}, {"g": 3, "c": "240202501", "ev": "AA1-EV01", "corto": "Cuestionario", "nombre": "Cuestionario", "tipo": "transversal"}, {"g": 3, "c": "240202501", "ev": "AA1-EV02", "corto": "Audio", "nombre": "Audio", "tipo": "transversal"}, {"g": 3, "c": "240202501", "ev": "AA1-EV03", "corto": "Foro", "nombre": "Foro", "tipo": "transversal"}, {"g": 3, "c": "240202501", "ev": "AA2-EV01", "corto": "Cuestionario", "nombre": "Cuestionario", "tipo": "transversal"}, {"g": 3, "c": "240202501", "ev": "AA2-EV02", "corto": "Audio", "nombre": "Audio", "tipo": "transversal"}, {"g": 3, "c": "240202501", "ev": "AA2-EV03", "corto": "Foro", "nombre": "Foro", "tipo": "transversal"}, {"g": 4, "c": "220501095", "ev": "AA1-EV01", "corto": "Modelo Conceptual", "nombre": "Diseñar el modelo conceptual y lógico, de acuerdo al caso de estudio", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA1-EV02", "corto": "Modelo C-L Proy.", "nombre": "Modelo conceptual y lógico para el proyecto desarrollo de software", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA2-EV01", "corto": "Taller POO", "nombre": "Taller de conceptos y principios de programación orientada a objetos", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA2-EV02", "corto": "Inf. Entregables", "nombre": "Informe de entregables para el proyecto de desarrollo de software", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA2-EV03", "corto": "UML y Patrones", "nombre": "Bases conceptuales acerca del lenguaje unificado de modelado y patrones de diseño", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA2-EV04", "corto": "Diag. Clases", "nombre": "Diagrama de clases del proyecto de software", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA2-EV05", "corto": "Arquitectura SW", "nombre": "Desarrollar la arquitectura de software, de acuerdo con el patrón de diseño seleccionado", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA2-EV06", "corto": "Taller Arquitect.", "nombre": "Taller. Arquitectura de software", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA3-EV01", "corto": "Ciclo de Vida", "nombre": "Mapa conceptual - Identificación y caracterización de los componentes del ciclo de vida del software", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA3-EV02", "corto": "Foro Arquitect.", "nombre": "Foro - Implementar la arquitectura de software", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA3-EV03", "corto": "Diag. Despliegue", "nombre": "Diagrama de despliegue para caso de estudio y proyecto de software", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA4-EV01", "corto": "Taller Validación", "nombre": "Taller sobre validación de documentos", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA4-EV02", "corto": "Instr. Verificación", "nombre": "Diseño de instrumentos para verificación de artefactos", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA4-EV03", "corto": "Listas Chequeo", "nombre": "Listas de chequeo para validación de documentación de diseño", "tipo": "tecnica"}, {"g": 4, "c": "220501095", "ev": "AA4-EV04", "corto": "Informe Diseño", "nombre": "Informe de evaluación a los artefactos de diseño del software", "tipo": "tecnica"}, {"g": 4, "c": "240201524", "ev": "AA1-EV01", "corto": "Video ¿cómo Nos", "nombre": "Video. ¿Cómo nos comunicamos a través del discurso?", "tipo": "transversal"}, {"g": 4, "c": "240201524", "ev": "AA2-EV01", "corto": "Video Comunicación Com", "nombre": "Video. La comunicación como expresión humana", "tipo": "transversal"}, {"g": 4, "c": "240201524", "ev": "AA3-EV01", "corto": "Infografía Comunicació", "nombre": "Infografía. Comunicación de la interpretación del entorno", "tipo": "transversal"}, {"g": 4, "c": "240201524", "ev": "AA4-EV01", "corto": "Informe Creación Conte", "nombre": "Informe. Creación de contenidos comunicativos", "tipo": "transversal"}, {"g": 4, "c": "240202501", "ev": "AA1-EV01", "corto": "Cuestionario", "nombre": "Cuestionario", "tipo": "transversal"}, {"g": 4, "c": "240202501", "ev": "AA1-EV02", "corto": "Mapa Mental", "nombre": "Mapa mental", "tipo": "transversal"}, {"g": 4, "c": "240202501", "ev": "AA1-EV03", "corto": "Blog", "nombre": "Blog", "tipo": "transversal"}, {"g": 5, "c": "220501095", "ev": "AA1-EV01", "corto": "Taller Prototipo", "nombre": "Taller sobre construcción del prototipo del software", "tipo": "tecnica"}, {"g": 5, "c": "220501095", "ev": "AA1-EV02", "corto": "Usabilidad Escrit.", "nombre": "Nociones de reglas de usabilidad y accesibilidad en aplicaciones independientes", "tipo": "tecnica"}, {"g": 5, "c": "220501095", "ev": "AA1-EV03", "corto": "Interfaz y Mapa", "nombre": "Elaboración de interfaz gráfica y mapa de navegación", "tipo": "tecnica"}, {"g": 5, "c": "220501095", "ev": "AA1-EV04", "corto": "Maquetación HTML", "nombre": "Maquetación de la interfaz gráfica en HTML", "tipo": "tecnica"}, {"g": 5, "c": "220501095", "ev": "AA1-EV05", "corto": "Mapa Navegación", "nombre": "Mapa de navegación", "tipo": "tecnica"}, {"g": 5, "c": "220501095", "ev": "AA1-EV06", "corto": "Usabilidad Móvil", "nombre": "Nociones de reglas de usabilidad y accesibilidad en aplicaciones independientes móviles", "tipo": "tecnica"}, {"g": 5, "c": "220501095", "ev": "AA1-EV07", "corto": "Interfaz App Móvil", "nombre": "Elaboración de interfaz gráfica y mapa de navegación cumpliendo con reglas de usabilidad y accesibilidad app móvil", "tipo": "tecnica"}, {"g": 5, "c": "220501095", "ev": "AA1-EV08", "corto": "Maquetación XML", "nombre": "Maquetación de la interfaz gráfica en XML – Android", "tipo": "tecnica"}, {"g": 5, "c": "240201064", "ev": "AA1-EV01", "corto": "Mapa Mental", "nombre": "Mapa mental", "tipo": "transversal"}, {"g": 5, "c": "240201064", "ev": "AA2-EV01", "corto": "Propuesta Investigació", "nombre": "Propuesta de investigación", "tipo": "transversal"}, {"g": 5, "c": "240202501", "ev": "AA1-EV01", "corto": "Diagrama Flujo", "nombre": "Diagrama de flujo", "tipo": "transversal"}, {"g": 5, "c": "240202501", "ev": "AA1-EV02", "corto": "Ensayo", "nombre": "Ensayo", "tipo": "transversal"}, {"g": 5, "c": "240202501", "ev": "AA1-EV03", "corto": "Video", "nombre": "Video", "tipo": "transversal"}, {"g": 6, "c": "220501096", "ev": "AA1-EV01", "corto": "Resolución Problemas A", "nombre": "Resolución de problemas aplicando el modelo relacional, cardinalidad y normalización", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA1-EV02", "corto": "Modelo Entidad Relació", "nombre": "Modelo entidad relación de caso", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA1-EV03", "corto": "Creación Objetos Base", "nombre": "Creación de los objetos de la base de datos", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA1-EV04", "corto": "Elaboración Bases Dato", "nombre": "Elaboración de las bases de datos", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA2-EV01", "corto": "Destrezas Conocimiento", "nombre": "Destrezas y conocimientos en el manejo de sentencias DDL y DML de SQL", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA2-EV02", "corto": "Creación Estructura Bd", "nombre": "Creación de la estructura de la BD y aplicación de restricciones", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA2-EV03", "corto": "Script Bases Datos", "nombre": "Script bases de datos del proyecto", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA3-EV01", "corto": "Selección Herramientas", "nombre": "Selección herramientas para prototipado", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA3-EV02", "corto": "Crear Diseño Sitio", "nombre": "Crear el diseño del sitio web y/o móviles utilizando sus componentes y tecnologías respectivas", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA3-EV03", "corto": "Interfaces Gráficas Se", "nombre": "Interfaces gráficas según requerimientos del proyecto", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA4-EV01", "corto": "Fundamentos Implementa", "nombre": "Fundamentos en la implementación de componentes front-end, HTML, CSS, JS", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA4-EV02", "corto": "Establecer Componentes", "nombre": "Establecer los componentes front-end de la aplicación web", "tipo": "tecnica"}, {"g": 6, "c": "220501096", "ev": "AA4-EV03", "corto": "Diseño Front-end Que", "nombre": "Diseño front-end que cumpla con los requerimientos del proyecto", "tipo": "tecnica"}, {"g": 6, "c": "230101507", "ev": "AA1-EV01", "corto": "Foro Temático Identifi", "nombre": "Foro temático - Identificar y establecer las técnicas de coordinación motriz", "tipo": "transversal"}, {"g": 6, "c": "230101507", "ev": "AA2-EV01", "corto": "Infografía Estilos Vid", "nombre": "Infografía – Estilos de vida saludable", "tipo": "transversal"}, {"g": 6, "c": "230101507", "ev": "AA3-EV01", "corto": "Ficha Antropométrica V", "nombre": "Ficha antropométrica de valoración de la condición", "tipo": "transversal"}, {"g": 6, "c": "230101507", "ev": "AA4-EV01", "corto": "Folleto Lesiones Más", "nombre": "Folleto de lesiones más comunes en el trabajo o vida cotidiana, y la importancia de las pausas activas", "tipo": "transversal"}, {"g": 6, "c": "240202501", "ev": "AA1-EV01", "corto": "Documento Escrito", "nombre": "Documento escrito", "tipo": "transversal"}, {"g": 6, "c": "240202501", "ev": "AA1-EV02", "corto": "Video", "nombre": "Video", "tipo": "transversal"}, {"g": 6, "c": "240202501", "ev": "AA1-EV03", "corto": "Foro", "nombre": "Foro", "tipo": "transversal"}];
+const estudiantes = [{"nombre": "CHRISTIAN ANDRES ACEVEDO OJEDA", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A"]},
+{"nombre": "EHINNER JESUS AGUIRRE PRADA", "notas": ["A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "A", "A", "D", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "A", "-", "-", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "HECTOR ANDREY ALPALA ALPALA", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "LOIGGY ALEJANDRO BARRERA QUINTERO", "notas": ["A", "D", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "-", "-", "D", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "DARIO MATIAS BAZAN BIGERO", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A"]},
+{"nombre": "JUAN SEBASTIAN BECERRA PINEDA", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "MABEL BUITRAGO LANDINEZ", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A"]},
+{"nombre": "JOSE JOHANNE CARDONA GOMEZ", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "MAYCOL STEVEN CORZO CARDONA", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "D", "D", "D", "D", "A", "A", "A", "A", "D", "A", "D", "D", "A", "D", "A", "-", "D", "D", "A", "A", "A", "A", "-", "D", "A", "D", "A", "A", "-", "-", "A", "-", "-", "-", "A", "-", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "A", "A", "-", "A", "A", "A", "-", "A", "A", "A", "-", "-", "-", "A", "A", "-", "A", "A", "A", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "A", "A", "A", "A", "-", "-", "-"]},
+{"nombre": "JONH CESAR CUEVAS MUÑOZ", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "JOSE DANIEL DIAZ ARISTIZABAL", "notas": ["A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "CAROL DAYANA DIAZ GONZALEZ", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A"]},
+{"nombre": "YESSIKA LICETH DUQUE GIL", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "ETHAN CRUZ", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "-", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "-", "-", "-", "-", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "LUCIANA ANDREA GALEANO BELTRAN", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "JAVIER ALONSO GRANDA OSORIO", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "FABIAN ANDRES HERNANDEZ GARZON", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A"]},
+{"nombre": "NICOLAS HERRERA TRIANA", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "GABRIELA JAIME CHAVEZ", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "FAILER MIGUEL LAMBRAÑO CHADID", "notas": ["-", "-", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "JULIANA LOPEZ SALAMANCA", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-"]},
+{"nombre": "YESSIKA PAOLA LOPEZ BLANDON", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "JENNY LILIANA MARTINEZ GONZALEZ", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "LUIS EDUARDO MENDEZ BENITEZ", "notas": ["A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "-", "-", "A", "A", "A", "A", "A", "A", "-", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "A", "A", "A", "A", "D", "A", "A", "A", "A", "-", "A", "-", "A", "A", "-", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "-", "-", "-", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "-", "-", "A", "A", "-", "-", "-", "-", "-", "-", "A", "A", "A", "-", "-", "-", "A", "A", "A", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "A", "A", "A", "A", "-", "-", "-"]},
+{"nombre": "JOSE ADAN MORALES DUQUE", "notas": ["A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "KEVIN SANTIAGO MORALES ENRIQUEZ", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "-", "D", "D", "A", "-", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "A", "A", "A", "-", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "JUAN SEBASTIAN OBANDO BEDOYA", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "D", "A", "A", "-", "D", "A", "D", "A", "-", "-", "-", "A", "A", "-", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "A", "D", "-", "A", "A", "D", "D", "D", "A", "D", "D", "-", "-", "D", "A", "-", "A", "A", "A", "-", "A", "D", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "BRYAN JESUS PABON COBA", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "D", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "-", "A", "A", "D", "-", "-", "-", "-", "A", "-", "-", "-", "A", "A", "A", "-", "-", "-", "A", "A", "-", "-", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "SEBASTIAN PALACIOS PORTILLA", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "A", "D", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "A", "-", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "-", "A"]},
+{"nombre": "JULIO ALFONSO PARRA HERNANDEZ", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "KEINER ALEXANDER PAUTT VASQUEZ", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "A", "-", "A", "A", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "YERI KARINA PEÑA SIMANCA", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "D", "D", "D", "D", "A", "A", "A", "A", "D", "-", "A", "D", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "-", "-", "-", "A", "-", "-", "-", "-", "A", "-", "-", "-", "-", "A", "-", "-", "-", "-", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "CRISTIAN FELIPE RAMIREZ CORREA", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "-", "A", "A", "D", "A", "A", "A", "-", "A", "A", "-", "A", "A", "-", "D", "A", "A", "-", "-", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "-", "-", "-", "-", "A", "-", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "D", "-", "-", "D", "A", "A", "A", "A", "-", "-", "-", "-", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "A", "-", "-", "-", "-", "-"]},
+{"nombre": "BRAIAN RESTREPO TORRES", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A"]},
+{"nombre": "OMAR JULIAN RODRIGUEZ GONZALEZ", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "D", "-", "D", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "LAURA ISABEL ROJAS BUSTAMANTE", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "SAMUEL ORALIS ROMERO SIERRA", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "D", "A", "-", "A", "A", "D", "D", "A", "A", "D", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "-", "A"]},
+{"nombre": "SEBASTIAN RONDON MONROY", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "D", "-", "-", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "A", "A", "A", "A", "A", "A", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "ESTEBAN DAVID SALINAS GARCIA", "notas": ["A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "A", "-", "D", "A", "A", "D", "A", "A", "A", "D", "A", "A", "A", "-", "D", "D", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "-", "A", "A", "-", "D", "-", "-", "A", "A", "A", "-", "-", "-", "A", "A", "-", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "A", "D", "A", "A", "D", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "D", "A", "A", "-", "-", "A", "-", "A"]},
+{"nombre": "SANTIAGO SANCHEZ GUTIERREZ", "notas": ["A", "A", "A", "D", "A", "A", "A", "-", "A", "D", "-", "-", "A", "A", "A", "A", "A", "-", "A", "D", "A", "D", "-", "A", "D", "D", "-", "-", "-", "A", "-", "A", "-", "-", "D", "-", "-", "-", "-", "-", "-", "-", "A", "-", "A", "A", "-", "-", "A", "A", "A", "A", "A", "A", "D", "-", "-", "-", "-", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "A", "A", "A", "D", "A", "A", "D", "D", "-", "-", "D", "-", "-", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "PEDRO JOSE SEPULVEDA ESTUPIÑAN", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "SORY GALVIS", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "GERALDINE TAPIAS URQUIJO", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "ANDRES GONZALO TOLEDO MARTINEZ", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "FREDDY ESTEBAN VALENCIA NARVAEZ", "notas": ["A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "A", "A", "-", "A", "D", "A", "D", "D", "A", "-", "A", "-", "D", "A", "A", "A", "A", "A", "-", "A", "A", "A", "A", "A", "A", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "A", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "KELLY JOANNA VALENCIA MARIN", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "PAULO ALBERTO VARGAS ALDANA", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "MARCOS VASQUEZ GALEANO", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]},
+{"nombre": "JESSICA XIMENA VILLANUEVA RAMOS", "notas": ["-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"]}];
+
+
+/* ================= GUÍAS ADICIONALES (GUÍA 6) ================= */
+// Las guías 1 a 5 de arriba son la base y nunca se modifican.
+// Las notas de la Guía 6 se guardan aparte y se suman encima de la base.
+const BASE = {
+  guias: GUIAS.map(g => ({ ...g })),
+  comps: COMPETENCIAS.map(c => ({ ...c })),
+  acts: ACTIVIDADES.map(a => ({ ...a })),
+  est: estudiantes.map(e => ({ nombre: e.nombre, notas: e.notas.slice() }))
+};
+const BASE_IDS = BASE.guias.map(g => g.id);
+const GUIA_INFO = { 7:"Codificación del Software", 8:"Guía 8", 9:"Guía 9" };
+const COMP_INFO = { "220501096":"Desarrollar la solución de software", "220501097":"Implementar la solución de software", "220501098":"Controlar la calidad del software" };
+const COLOR_EXTRA = { 6:"#ec4899", 7:"#ef4444", 8:"#84cc16", 9:"#06b6d4", 10:"#eab308" };
+const KEY_EXTRA = 'adso-guias-extra';
+
+const normNombre = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .toUpperCase().replace(/[^A-ZÑ ]/g, ' ').replace(/\s+/g, ' ').trim();
+const tokKey = s => normNombre(s).split(' ').sort().join(' ');
+
+function cargarExtra() {
+  let d = null;
+  try { const s = localStorage.getItem(KEY_EXTRA); if (s) d = JSON.parse(s); } catch (_) {}
+  let f = null;
+  try { f = JSON.parse(document.getElementById('datos-extra').textContent); } catch (_) {}
+  if (f && f.guias && Object.keys(f.guias).length) {   // las guías incluidas en el archivo tienen prioridad
+    d = d && d.guias ? d : { guias:{} };
+    Object.keys(f.guias).forEach(id => { d.guias[id] = f.guias[id]; });
+  }
+  return d && d.guias && typeof d.guias === 'object' ? d : { guias:{} };
+}
+let EXTRA = cargarExtra();
+function guardarExtra() {
+  try { localStorage.setItem(KEY_EXTRA, JSON.stringify(EXTRA)); return true; } catch (_) { return false; }
+}
+
+/* Reconstruye GUIAS, COMPETENCIAS, ACTIVIDADES y estudiantes = base + guías extra */
+function construirDatos() {
+  GUIAS.length = 0; BASE.guias.forEach(g => GUIAS.push({ ...g }));
+  COMPETENCIAS.length = 0; BASE.comps.forEach(c => COMPETENCIAS.push({ ...c }));
+  ACTIVIDADES.length = 0; BASE.acts.forEach(a => ACTIVIDADES.push({ ...a }));
+  estudiantes.length = 0; BASE.est.forEach(e => estudiantes.push({ nombre: e.nombre, notas: e.notas.slice() }));
+
+  const porNombre = new Map(), porTok = new Map();
+  const indexar = e => { porNombre.set(normNombre(e.nombre), e); porTok.set(tokKey(e.nombre), e); };
+  estudiantes.forEach(indexar);
+
+  Object.keys(EXTRA.guias).map(Number).filter(id => !BASE_IDS.includes(id)).sort((a, b) => a - b).forEach(id => {
+    const gx = EXTRA.guias[id];
+    if (!gx || !gx.actividades || !gx.actividades.length) return;
+    const inicio = ACTIVIDADES.length;
+    GUIAS.push({ id, nombre: gx.nombre || GUIA_INFO[id] || ('Guía ' + id), color: COLOR_EXTRA[id] || '#ec4899', extra: true });
+    gx.actividades.forEach(a => {
+      ACTIVIDADES.push({ ...a, g: id, tipo: a.tipo || (/^2205010(92|93|94|95|96|97|98|99)/.test(a.c) || /^22050110/.test(a.c) ? 'tecnica' : 'transversal') });
+      const c = COMPETENCIAS.find(x => x.code === a.c);
+      if (!c) COMPETENCIAS.push({ code: a.c, nombre: COMP_INFO[a.c] || ('Competencia ' + a.c), guias: 'Guía ' + id, tipo: /^2205010(9[2-9])/.test(a.c) || /^22050110/.test(a.c) ? 'tecnica' : 'transversal' });
+      else if (!c.guias.includes(String(id))) c.guias += ' y ' + id;
+    });
+    (gx.aprendices || []).forEach(ap => {
+      let e = porNombre.get(normNombre(ap.nombre)) || porTok.get(tokKey(ap.nombre));
+      if (!e) { // aprendiz que no estaba en la lista de las guías 1 a 5
+        e = { nombre: normNombre(ap.nombre), notas: Array(inicio).fill('-') };
+        estudiantes.push(e); indexar(e);
+      }
+      while (e.notas.length < inicio) e.notas.push('-');
+      e.notas = e.notas.slice(0, inicio).concat(ap.notas);
+    });
+    estudiantes.forEach(e => { while (e.notas.length < ACTIVIDADES.length) e.notas.push('-'); });
+  });
+}
+construirDatos();
+
+/* ================= CÁLCULOS ================= */
+let AREA = 'todas';
+const enArea = i => AREA === 'todas' || ACTIVIDADES[i].tipo === AREA;
+const guiasVis = () => GUIAS.filter(g => idxGuia(g.id).length);
+const AREA_TXT = { todas:'Técnicas y transversales', tecnica:'Competencias técnicas', transversal:'Competencias transversales' };
+let aprendices = estudiantes.filter(e => e.notas.some(n => n === 'A' || n === 'D'));
+const pct = (a,b) => b ? Math.round(a*100/b) : 0;
+function stats(e, idxs) {
+  let A=0, D=0;
+  idxs.forEach(i => { if (e.notas[i]==='A') A++; else if (e.notas[i]==='D') D++; });
+  return { A, D, T: idxs.length };
+}
+const idxGuia = g => ACTIVIDADES.map((a,i)=>a.g===g?i:-1).filter(i=>i>=0 && enArea(i));
+const idxComp = c => ACTIVIDADES.map((a,i)=>a.c===c?i:-1).filter(i=>i>=0 && enArea(i));
+let ALL = ACTIVIDADES.map((_,i)=>i).filter(enArea);
+function grupo(idxs) {
+  let A=0, D=0;
+  aprendices.forEach(e => { const s = stats(e, idxs); A+=s.A; D+=s.D; });
+  return { A, D, T: idxs.length * aprendices.length };
+}
+const colorPct = p => p>=90 ? 'var(--green)' : p>=70 ? 'var(--blue)' : p>=50 ? 'var(--amber)' : 'var(--red)';
+function estado(p) {
+  if (p===100) return '<span class="status st-ok">Completo</span>';
+  if (p>=80) return '<span class="status st-good">Al día</span>';
+  if (p>=50) return '<span class="status st-prog">En progreso</span>';
+  return '<span class="status st-bad">Requiere atención</span>';
+}
+const iniciales = n => { const p = n.split(' '); return (p[0][0] + (p.length>2 ? p[p.length-2][0] : (p[1]||' ')[0])).toUpperCase(); };
+const nombreBonito = n => n.toLowerCase().replace(/(^|\s)\S/g, s => s.toUpperCase());
+const badge = n => n==='A' ? '<i class="badge b-A">A</i>' : n==='D' ? '<i class="badge b-D">D</i>' : '<i class="badge b-E">—</i>';
+
+/* ================= RINGS ================= */
+function ring(el, p, color, label) {
+  const r = 50, c = 2*Math.PI*r;
+  el.innerHTML = `<svg width="118" height="118" viewBox="0 0 118 118">
+    <circle cx="59" cy="59" r="${r}" fill="none" stroke="var(--track)" stroke-width="9"/>
+    <circle cx="59" cy="59" r="${r}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${c}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/></svg>
+    <div class="lbl"><b>${p}%</b><small>${label}</small></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.querySelectorAll('circle')[1].style.strokeDashoffset = c*(1-p/100); }));
+}
+
+/* ================= RESUMEN ================= */
+function renderResumen() {
+  const g = grupo(ALL);
+  const pA = pct(g.A, g.T), pE = pct(g.A+g.D, g.T);
+  ring(document.getElementById('ringA'), pA, 'var(--green)', 'Aprobado');
+  ring(document.getElementById('ringE'), pE, 'var(--accent-2)', 'Entregado');
+  document.getElementById('kA').textContent = pA + '%';
+  document.getElementById('kAsub').innerHTML = `<b>${g.A}/${g.T}</b> evidencias aprobadas`;
+  document.getElementById('kD').textContent = g.D;
+  const full = aprendices.filter(e => stats(e, ALL).A === ALL.length).length;
+  document.getElementById('kFull').textContent = `${full}/${aprendices.length}`;
+  document.getElementById('kFullSub').textContent = 'aprendices con todas las evidencias aprobadas';
+  let low = null;
+  guiasVis().forEach(gu => { const s = grupo(idxGuia(gu.id)); const p = pct(s.A, s.T); if (!low || p < low.p) low = { p, gu }; });
+  document.getElementById('kLow').textContent = low.p + '%';
+  document.getElementById('kLowSub').innerHTML = `<b>Guía ${low.gu.id}</b> — ${low.gu.nombre}`;
+}
+
+const METR = [];
+function metricHTML(titulo, icon, A, T, color, extra, info) {
+  const p = pct(A, T);
+  let attr = '';
+  if (info) { METR.push(info); attr = ` data-m="${METR.length-1}" role="button" tabindex="0" title="Clic para ver qué aprendices van al día"`; }
+  return `<div class="metric${info?' clic':''}"${attr}>
+    <div class="metric-top"><span>${icon} ${titulo}</span><span class="pct" style="color:${color}">${p}%</span></div>
+    <div class="bar"><i style="width:${p}%;background:${color}"></i></div>
+    <div class="metric-bot"><span>${A}/${T} ${extra}</span><span>Pendientes: ${T-A}${info?' <em class="ver">Ver aprendices ›</em>':''}</span></div>
+  </div>`;
+}
+function activarMetricas(cont) {
+  cont.querySelectorAll('.metric[data-m]').forEach(m => {
+    const abrir = () => abrirListado(METR[+m.dataset.m]);
+    m.onclick = abrir; m.onkeydown = ev => { if (ev.key==='Enter' || ev.key===' ') { ev.preventDefault(); abrir(); } };
+  });
+}
+function abrirListado(info) {
+  const idx = info.idx, modo = info.modo; // 'A' = aprobadas, 'E' = entregadas (A o D)
+  const ok = n => modo==='E' ? (n==='A' || n==='D') : n==='A';
+  const filas = aprendices.map(e => {
+    const falt = idx.filter(i => !ok(e.notas[i]));
+    return { e, hechas: idx.length - falt.length, falt };
+  });
+  const alDia = filas.filter(f => !f.falt.length).sort((a,b) => a.e.nombre.localeCompare(b.e.nombre));
+  const pend = filas.filter(f => f.falt.length).sort((a,b) => b.hechas - a.hechas || a.e.nombre.localeCompare(b.e.nombre));
+  const verbo = modo==='E' ? 'entregadas' : 'aprobadas';
+  const persona = f => {
+    const p = pct(f.hechas, idx.length);
+    const det = f.falt.length ? `<div class="faltan">${f.falt.map(i => { const a = ACTIVIDADES[i];
+        return `<span class="ftag" title="${a.nombre}">${badge(f.e.notas[i])} G${a.g} · ${a.c}-${a.ev}</span>`; }).join('')}</div>` : '';
+    return `<div class="lp-row" data-i="${aprendices.indexOf(f.e)}">
+      <div class="lp-top"><span class="avatar">${iniciales(f.e.nombre)}</span><span class="lp-nom">${nombreBonito(f.e.nombre)}</span>
+      <span class="pct-cell" style="color:${colorPct(p)}">${f.hechas}/${idx.length}</span></div>${det}</div>`;
+  };
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><div style="flex:1"><h3>${info.titulo}</h3><p>${info.sub} · evidencias ${verbo}</p></div>
+      <button class="close" onclick="cerrarModal()" aria-label="Cerrar">✕</button></div>
+    <div class="modal-kpis">
+      <div><small>Al día</small><b style="color:var(--green)">${alDia.length}/${aprendices.length}</b></div>
+      <div><small>Con pendientes</small><b style="color:var(--amber)">${pend.length}</b></div>
+      <div><small>Evidencias</small><b>${idx.length}</b></div>
+    </div>
+    <h4 class="lp-h ok">✓ Van al día (${alDia.length})</h4>
+    <div class="lp-list">${alDia.map(persona).join('') || '<div class="empty">Ningún aprendiz al día todavía.</div>'}</div>
+    <h4 class="lp-h pend">⏳ Con pendientes (${pend.length})</h4>
+    <p class="lp-note">Debajo de cada nombre aparece lo que le falta: <i class="badge b-D">D</i> en desarrollo, <i class="badge b-E">—</i> sin entregar. Clic en el nombre para ver su expediente.</p>
+    <div class="lp-list">${pend.map(persona).join('') || '<div class="empty">Nadie tiene pendientes. 🎉</div>'}</div>`;
+  document.querySelectorAll('#modal .lp-row').forEach(r => r.onclick = () => abrirExpediente(aprendices[+r.dataset.i]));
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('modalBg').scrollTop = 0;
+}
+
+let filtroGuia = 0;
+function renderFiltroGuias() {
+  const f = document.getElementById('filtroGuias');
+  f.innerHTML = [`<button data-g="0" class="${filtroGuia===0?'active':''}">Todas</button>`]
+    .concat(guiasVis().map(g => `<button data-g="${g.id}" class="${filtroGuia===g.id?'active':''}">Guía ${g.id}</button>`)).join('');
+  f.querySelectorAll('button').forEach(b => b.onclick = () => { filtroGuia = +b.dataset.g; renderFiltroGuias(); renderCompGuias(); });
+}
+function renderCompGuias() {
+  const list = document.getElementById('compGuias');
+  const gs = filtroGuia ? guiasVis().filter(g => g.id === filtroGuia) : guiasVis();
+  list.innerHTML = gs.map(g => {
+    const idx = idxGuia(g.id), s = grupo(idx);
+    const codes = [...new Set(idx.map(i => ACTIVIDADES[i].c))].join(' · ');
+    let det = '';
+    if (filtroGuia) {
+      det = `<div class="act-rows">` + idx.map(i => {
+        const a = ACTIVIDADES[i];
+        const n = aprendices.filter(e => e.notas[i]==='A').length;
+        const p = pct(n, aprendices.length);
+        return `<div class="act-row" title="${a.nombre}"><div class="t"><span>${a.ev} · ${a.corto}</span><b style="color:${colorPct(p)}">${n}/${aprendices.length}</b></div><div class="bar"><i style="width:${p}%;background:${colorPct(p)}"></i></div></div>`;
+      }).join('') + `</div>`;
+    }
+    return `<div class="card comp">
+      <div class="comp-top"><span class="code">${codes}</span><span class="comp-title">Guía ${g.id} — ${g.nombre}</span><span class="guide-chip">${idx.length} evidencias</span></div>
+      <div class="comp-grid">
+        ${metricHTML('Evidencias aprobadas', '✓', s.A, s.T, 'var(--green)', 'aprobadas', { idx, modo:'A', titulo:`Guía ${g.id} — ${g.nombre}`, sub: AREA_TXT[AREA] })}
+        ${metricHTML('Evidencias entregadas', '↑', s.A+s.D, s.T, 'var(--accent-2)', 'entregadas (A + D)', { idx, modo:'E', titulo:`Guía ${g.id} — ${g.nombre}`, sub: AREA_TXT[AREA] })}
+      </div>${det}
+    </div>`;
+  }).join('');
+  activarMetricas(list);
+}
+
+/* ================= COMPETENCIAS ================= */
+let filtroC = 0;
+function renderCompetencias() {
+  const f = document.getElementById('filtroComp');
+  f.innerHTML = [`<button data-g="0" class="${filtroC===0?'active':''}">Todas</button>`]
+    .concat(guiasVis().map(g => `<button data-g="${g.id}" class="${filtroC===g.id?'active':''}">Guía ${g.id}</button>`)).join('');
+  f.querySelectorAll('button').forEach(b => b.onclick = () => { filtroC = +b.dataset.g; renderCompetencias(); });
+  const list = document.getElementById('compList');
+  const cs = COMPETENCIAS.filter(c => (AREA==='todas' || c.tipo===AREA) && (!filtroC || ACTIVIDADES.some(a => a.c===c.code && a.g===filtroC)));
+  list.innerHTML = cs.map(c => {
+    const idx = idxComp(c.code).filter(i => !filtroC || ACTIVIDADES[i].g === filtroC);
+    const s = grupo(idx);
+    const completos = aprendices.filter(e => stats(e, idx).A === idx.length).length;
+    return `<div class="card comp">
+      <div class="comp-top"><span class="code">${c.code}</span><span class="comp-title">${c.nombre}</span><span class="tipo-chip ${c.tipo}">${c.tipo==='tecnica'?'Técnica':'Transversal'}</span><span class="guide-chip">${filtroC ? 'Guía '+filtroC : c.guias}</span></div>
+      <div class="comp-grid">
+        ${metricHTML('Evidencias aprobadas', '✓', s.A, s.T, 'var(--green)', 'aprobadas', { idx, modo:'A', titulo:`${c.code} — ${c.nombre}`, sub: (c.tipo==='tecnica'?'Técnica':'Transversal') + ' · ' + (filtroC ? 'Guía '+filtroC : c.guias) })}
+        ${metricHTML('Aprendices al 100%', '★', completos, aprendices.length, 'var(--accent)', 'aprendices', { idx, modo:'A', titulo:`${c.code} — ${c.nombre}`, sub: (c.tipo==='tecnica'?'Técnica':'Transversal') + ' · ' + (filtroC ? 'Guía '+filtroC : c.guias) })}
+      </div>
+    </div>`;
+  }).join('') || '<div class="card empty">Sin competencias para este filtro.</div>';
+  activarMetricas(list);
+}
+
+/* ================= APRENDICES ================= */
+function renderAprendices(q='') {
+  const tb = document.querySelector('#tablaAprendices tbody');
+  const lista = aprendices.filter(e => e.nombre.toLowerCase().includes(q.toLowerCase()));
+  tb.innerHTML = lista.map(e => {
+    const s = stats(e, ALL), pA = pct(s.A, s.T), pE = pct(s.A+s.D, s.T);
+    const mini = guiasVis().map(g => { const sg = stats(e, idxGuia(g.id)); const p = pct(sg.A, sg.T);
+      return `<i title="Guía ${g.id}: ${p}%" style="--w:${p}%;--c:${g.color}"></i>`; }).join('');
+    const n = aprendices.indexOf(e) + 1;
+    return `<tr data-i="${n-1}">
+      <td class="pct-cell" style="color:var(--dim)">${n}</td>
+      <td><div class="who"><span class="avatar">${iniciales(e.nombre)}</span>${nombreBonito(e.nombre)}</div></td>
+      <td><div class="mini">${mini}</div></td>
+      <td class="pct-cell" style="color:${colorPct(pA)}">${pA}%</td>
+      <td class="pct-cell" style="color:var(--dim)">${pE}%</td>
+      <td class="pct-cell" style="color:${s.D?'var(--amber)':'var(--dimmer)'}">${s.D}</td>
+      <td>${estado(pA)}</td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="empty">No se encontró ningún aprendiz.</td></tr>';
+  tb.querySelectorAll('tr[data-i]').forEach(tr => tr.onclick = () => abrirExpediente(aprendices[+tr.dataset.i]));
+}
+
+function abrirExpediente(e) {
+  const s = stats(e, ALL);
+  const bloques = guiasVis().map(g => {
+    const idx = idxGuia(g.id), sg = stats(e, idx), p = pct(sg.A, sg.T);
+    const items = idx.map(i => { const a = ACTIVIDADES[i];
+      return `<div class="act-item"><span class="code">${a.c}-${a.ev}</span><span class="tipo-dot ${a.tipo}" title="${a.tipo==='tecnica'?'Técnica':'Transversal'}"></span><span class="nm">${a.nombre}</span>${badge(e.notas[i])}</div>`; }).join('');
+    return `<details class="guide-block" ${p<100?'open':''}>
+      <summary><span class="gdot" style="background:${g.color}"></span>Guía ${g.id} — ${g.nombre}
+        <span class="bar"><i style="width:${p}%;background:${g.color}"></i></span>
+        <span class="pct-cell" style="color:${colorPct(p)}">${p}%</span></summary>
+      <div class="act-list">${items}</div></details>`;
+  }).join('');
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><span class="avatar">${iniciales(e.nombre)}</span>
+      <div><h3>${nombreBonito(e.nombre)}</h3><p>Expediente individual · ${rangoGuias()} ·${estado(pct(s.A, s.T))}</p></div>
+      <button class="close" onclick="cerrarModal()" aria-label="Cerrar">✕</button></div>
+    <div class="modal-kpis">
+      <div><small>Aprobadas (A)</small><b style="color:var(--green)">${s.A}/${s.T}</b></div>
+      <div><small>En desarrollo (D)</small><b style="color:var(--amber)">${s.D}</b></div>
+      <div><small>Sin entregar</small><b style="color:var(--red)">${s.T - s.A - s.D}</b></div>
+    </div>${bloques}`;
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function cerrarModal() { document.getElementById('modalBg').classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('modalBg').onclick = ev => { if (ev.target.id === 'modalBg') cerrarModal(); };
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cerrarModal(); });
+
+/* ================= MATRIZ ================= */
+function renderMatriz(q='') {
+  const th = document.querySelector('#tablaMatriz thead');
+  th.innerHTML = `<tr><th rowspan="2">Aprendiz</th>` +
+    guiasVis().map(g => `<th colspan="${idxGuia(g.id).length}" class="g${g.id}h"${g.extra ? ` style="background:${g.color}"` : ''}>Guía ${g.id} — ${g.nombre}</th>`).join('') +
+    `</tr><tr>` + guiasVis().flatMap(g => idxGuia(g.id)).map(i => ACTIVIDADES[i]).map(a => `<th class="act-h ${a.tipo}" title="${a.c} · ${a.nombre}">${a.ev}<br>${a.corto}</th>`).join('') + `</tr>`;
+  const lista = aprendices.filter(e => e.nombre.toLowerCase().includes(q.toLowerCase()));
+  document.querySelector('#tablaMatriz tbody').innerHTML = lista.map(e =>
+    `<tr><td><b>${nombreBonito(e.nombre)}</b></td>${guiasVis().flatMap(g => idxGuia(g.id)).map(i => `<td>${badge(e.notas[i])}</td>`).join('')}</tr>`).join('')
+    || `<tr><td colspan="${ALL.length+1}" class="empty">No se encontró ningún aprendiz.</td></tr>`;
+}
+
+/* ================= NAV / TEMA ================= */
+document.querySelectorAll('.nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('view-' + b.dataset.view).classList.add('active');
+  if (b.dataset.view === 'resumen') renderResumen();
+  window.scrollTo({ top:0 });
+});
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('btnDark').classList.toggle('on', t==='dark');
+  document.getElementById('btnLight').classList.toggle('on', t==='light');
+  try { localStorage.setItem('tema-adso', t); } catch(_) {}
+}
+document.getElementById('btnDark').onclick = () => setTheme('dark');
+document.getElementById('btnLight').onclick = () => setTheme('light');
+try { const t = localStorage.getItem('tema-adso'); if (t) setTheme(t); } catch(_) {}
+
+document.getElementById('buscador').oninput = ev => renderAprendices(ev.target.value);
+document.getElementById('buscadorMatriz').oninput = ev => renderMatriz(ev.target.value);
+
+/* ================= SUBIR NOTAS GUÍA 6 ================= */
+function rangoGuias() {
+  const ids = (guiasVis().length ? guiasVis() : GUIAS).map(g => g.id);
+  return `Guías ${Math.min(...ids)} a ${Math.max(...ids)}`;
+}
+function aviso(msg, tipo = 'ok') {
+  const t = document.getElementById('toast');
+  t.className = 'toast show ' + tipo; t.innerHTML = msg;
+  clearTimeout(aviso._t); aviso._t = setTimeout(() => t.classList.remove('show'), tipo === 'err' ? 9000 : 6000);
+}
+function normNota(v) {
+  v = String(v == null ? '' : v).trim().toUpperCase();
+  if (v === 'A' || v.startsWith('APROB')) return 'A';
+  if (v === 'D' || v.startsWith('DEFI') || v.startsWith('EN DESARROLLO') || v.startsWith('NO APROB')) return 'D';
+  return '-';
+}
+function cortoDe(nombre) {
+  const stop = new Set(['de','del','la','las','el','los','y','en','a','para','con','sobre','al','un','una','–','-']);
+  const w = nombre.replace(/[.,:;()]/g, ' ').split(/\s+/).filter(x => x && !stop.has(x.toLowerCase()));
+  return w.slice(0, 3).map(x => x[0].toUpperCase() + x.slice(1).toLowerCase()).join(' ').slice(0, 22);
+}
+
+/* Lee la hoja de Zajuna y devuelve solo las guías nuevas (6 en adelante) */
+function parsearFilas(rows) {
+  const RX = /GA(\d+)-(\d+)-(AA\d+-EV\d+)/i;
+  const hi = rows.findIndex(r => r && r.some(c => RX.test(String(c))));
+  if (hi < 0) throw new Error('No encontré columnas de evidencias (GA6-código-AA#-EV#). Verifica que sea el reporte de calificaciones de Zajuna.');
+  const head = rows[hi].map(c => String(c == null ? '' : c));
+  const low = head.map(h => h.toLowerCase());
+  let cNom = low.findIndex(h => h.startsWith('nombre') && !h.includes('usuario'));
+  const cApe = low.findIndex(h => h.startsWith('apellido'));
+  if (cNom < 0) cNom = 0;
+
+  const guias = {}, vistos = new Set(), soloBase = new Set();
+  head.forEach((h, i) => {
+    const m = h.match(RX); if (!m) return;
+    const g = +m[1];
+    if (BASE_IDS.includes(g)) { soloBase.add(g); return; }   // guías 1-6: se ignoran
+    const a = { g, c: m[2], ev: m[3].toUpperCase() };
+    const k = g + '|' + a.c + '|' + a.ev; if (vistos.has(k)) return; vistos.add(k);
+    a.nombre = h.replace(/^[^:]*:/, '').split(/\.?\s*GA\d+-/i)[0].trim().replace(/\.$/, '') || a.ev;
+    a.corto = cortoDe(a.nombre);
+    (guias[g] = guias[g] || { cols: [], actividades: [] });
+    guias[g].actividades.push(a); guias[g].cols.push(i);
+  });
+  if (!Object.keys(guias).length) {
+    throw new Error(soloBase.size
+      ? 'El archivo solo trae evidencias de las guías ' + [...soloBase].sort().join(', ') + ', que ya están en el tablero. No encontré columnas de la Guía 7 en adelante (GA7-…).'
+      : 'No encontré evidencias de la Guía 7 en adelante en el archivo.');
+  }
+  const res = {};
+  Object.entries(guias).forEach(([g, d]) => {
+    const orden = d.actividades.map((_, j) => j).sort((x, y) => {
+      const A = d.actividades[x], B = d.actividades[y];
+      return A.c.localeCompare(B.c) || A.ev.localeCompare(B.ev, 'es', { numeric: true });
+    });
+    const acts = orden.map(j => d.actividades[j]), cols = orden.map(j => d.cols[j]);
+    const aprendices = [];
+    for (let r = hi + 1; r < rows.length; r++) {
+      const row = rows[r]; if (!row) continue;
+      const nombre = `${row[cNom] || ''} ${cApe >= 0 ? (row[cApe] || '') : ''}`.replace(/\s+/g, ' ').trim();
+      if (!nombre || /promedio|total/i.test(nombre)) continue;
+      aprendices.push({ nombre, notas: cols.map(i => normNota(row[i])) });
+    }
+    res[g] = { nombre: GUIA_INFO[g] || ('Guía ' + g), actividades: acts, aprendices, fecha: new Date().toISOString() };
+  });
+  return res;
+}
+
+async function subirNotas(file) {
+  if (typeof XLSX === 'undefined') { aviso('No se pudo cargar el lector de Excel. Revisa tu conexión a internet e inténtalo de nuevo.', 'err'); return; }
+  try {
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    let res = null, error = null;
+    for (const hoja of wb.SheetNames) {
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[hoja], { header: 1, defval: '', raw: false });
+      try { res = parsearFilas(rows); break; } catch (e) { error = e; }
+    }
+    if (!res) throw error || new Error('El archivo está vacío.');
+    const ids = Object.keys(res);
+    const yaHabia = ids.filter(id => EXTRA.guias[id]);
+    if (yaHabia.length && !confirm(`Ya hay notas de la Guía ${yaHabia.join(', ')}. ¿Reemplazarlas con las de este archivo?\n\nLas guías 1 a 6 no se modifican.`)) return;
+    ids.forEach(id => { res[id].archivo = file.name; EXTRA.guias[id] = res[id]; });
+    const ok = guardarExtra();
+    aplicar();
+    const g = res[ids[0]];
+    const conNotas = g.aprendices.filter(a => a.notas.some(n => n !== '-')).length;
+    aviso(`<b>Guía ${ids.join(', ')} cargada.</b> ${g.actividades.length} evidencias · ${conNotas} aprendices con notas.<br>Las guías 1 a 6 se conservaron.` +
+      (ok ? '' : '<br><b>Ojo:</b> el navegador no permitió guardar; usa "Descargar HTML con guías nuevas" para no perderla.'));
+  } catch (e) {
+    aviso('<b>No se pudo leer el archivo.</b><br>' + e.message, 'err');
+  }
+}
+
+function descargarHTML() {
+  const json = JSON.stringify(EXTRA).replace(/</g, '\\u003c');
+  const html = SRC_HTML.replace(/(<script id="datos-extra" type="application\/json">)[\s\S]*?(<\/script>)/, (_, a, b) => a + json + b);
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob); link.download = 'index.html';
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+  aviso('Se descargó <b>index.html</b> con las guías nuevas incluidas. Reemplaza tu archivo con este para que las notas queden fijas.');
+}
+
+function actualizarPanel() {
+  const extras = GUIAS.filter(g => g.extra);
+  const info = document.getElementById('extraInfo');
+  if (extras.length) {
+    info.innerHTML = extras.map(g => {
+      const gx = EXTRA.guias[g.id];
+      const f = gx.fecha ? new Date(gx.fecha).toLocaleDateString('es-CO') : '';
+      return `<b>Guía ${g.id}</b>: ${gx.actividades.length} evidencias` + (gx.archivo ? `<br>${gx.archivo}` : '') + (f ? ` · ${f}` : '');
+    }).join('<br>');
+  } else info.textContent = 'Aún no hay notas de guías nuevas (7 en adelante).';
+  document.getElementById('btnDescargar').hidden = !extras.length;
+  document.getElementById('btnQuitar').hidden = !extras.length;
+  const r = rangoGuias();
+  document.querySelectorAll('.rg').forEach(el => el.textContent = r);
+  document.title = 'Seguimiento ADSO — ' + r;
+  const codes = COMPETENCIAS.filter(c => AREA==='todas' || c.tipo===AREA).map(c => c.code);
+  document.getElementById('footComps').textContent = codes.length > 1 ? codes.slice(0, -1).join(', ') + ' y ' + codes[codes.length - 1] : codes.join('');
+}
+
+function renderTodo() {
+  if (filtroGuia && !GUIAS.some(g => g.id === filtroGuia)) filtroGuia = 0;
+  if (filtroC && !GUIAS.some(g => g.id === filtroC)) filtroC = 0;
+  document.getElementById('cntComp').textContent = COMPETENCIAS.filter(c => AREA==='todas' || c.tipo===AREA).length;
+  document.getElementById('cntApr').textContent = aprendices.length;
+  document.getElementById('cntAct').textContent = ALL.length;
+  document.getElementById('nApr').textContent = aprendices.length;
+  actualizarPanel();
+  document.querySelectorAll('.area-txt').forEach(el => el.textContent = AREA_TXT[AREA]);
+  renderResumen(); renderFiltroGuias(); renderCompGuias(); renderCompetencias();
+  renderAprendices(document.getElementById('buscador').value);
+  renderMatriz(document.getElementById('buscadorMatriz').value);
+}
+function aplicar() {
+  construirDatos();
+  ALL = ACTIVIDADES.map((_, i) => i).filter(enArea);
+  aprendices = estudiantes.filter(e => e.notas.some(n => n === 'A' || n === 'D'));
+  renderTodo();
+}
+
+document.getElementById('fileGuia6').onchange = ev => {
+  const f = ev.target.files[0]; ev.target.value = '';
+  if (f) subirNotas(f);
+};
+document.getElementById('btnDescargar').onclick = descargarHTML;
+document.getElementById('btnQuitar').onclick = () => {
+  if (!confirm('¿Quitar las notas de las guías nuevas? Las guías 1 a 6 no se tocan.')) return;
+  Object.keys(EXTRA.guias).forEach(id => { if (!BASE_IDS.includes(+id)) delete EXTRA.guias[id]; });
+  guardarExtra(); aplicar();
+  aviso('Se quitaron las notas de las guías nuevas.');
+};
+
+
+document.querySelectorAll('#areaToggle button').forEach(b => b.onclick = () => {
+  AREA = b.dataset.a;
+  document.querySelectorAll('#areaToggle button').forEach(x => x.classList.toggle('on', x === b));
+  ALL = ACTIVIDADES.map((_, i) => i).filter(enArea);
+  filtroGuia = 0; filtroC = 0;
+  renderTodo();
+});
+renderTodo();
+</script>
+</body>
+</html>
